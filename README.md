@@ -27,99 +27,76 @@ A Node.js web application template with explicit assets, routes, build, and depl
 
 ## Features
 
-This template gives developers a starting point with a Fastify server, browser assets, API schema example, and installable web app shell. Each derived repository owns its application behavior and operating decisions.
+Start with a Fastify server, a browser app shell, a validated API example, and Docker support. Read the [web application guide](docs/README.md) for setup and operation details.
 
 ## Requirements
 
-Use Node.js 26 or later and npm 12 or later for repository validation.
+Use Node.js 26 or later. Use npm to install dependencies and run repository commands.
 
 ## Setup
 
-Create a repository from this template. Replace the template name, description, URLs, keywords, and sample content.
-Run `npm ci` from the repository root.
+Create a repository from this template. Run `npm ci` from its root directory.
 
 ## Usage
 
-Follow this README and the [user guide](docs/README.md). Read [release notes](RELEASE_NOTES.md) for release history.
+Follow the [web application guide](docs/README.md) to configure, build, and run the app. Read [release notes](RELEASE_NOTES.md) for version history.
 
 ## Development
 
-Read [AGENTS.md](AGENTS.md) and [the specifications index](specs/README.md) before you change files.
-Keep documents and records in the repository that owns them.
-Keep server modules in `src/backend/`. Keep browser modules in `src/frontend/`.
-Put modules used by both sides in `src/shared/`.
+Read [AGENTS.md](AGENTS.md) and [the specifications index](specs/README.md) before changing files. Keep server code in `src/backend/` and browser code in `src/frontend/`.
 
 ## Testing
 
-Run `npm test` before handoff. It runs the repository checks through `eliware-test`.
+Run `npm test` for aggregate validation. Pass test file paths to run focused tests. See the [web application guide](docs/web-application.md#validate-changes) for validation commands.
 
 ## Troubleshooting
 
-If the browser cannot load `/client.js`, run `npm run build` and confirm that `dist/client.js` exists.
-If the server cannot start, confirm that `PORT` is an integer from 1 through 65535 and that no process uses it.
-If the API returns HTTP 400, check the request example in the [web application guide](docs/README.md).
+Check the [web application guide](docs/web-application.md#troubleshooting) for server, API, offline, browser, and container problems.
 
 ## Security
 
-Keep credentials, secrets, private data, and runtime state out of Git.
-Use only approved secret stores for secret values.
+Keep credentials, private data, and runtime state out of Git. Store secret values in an approved secret store.
 
 ## Configuration
 
-`PORT` sets the TCP endpoint number. It defaults to `1020` and accepts integers from `1` through `65535`. `LOG_LEVEL` defaults to `info`.
-Set `LOG_LEVEL` to `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`.
+Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to configure Fastify logging. It defaults to `info`.
 
 ## Operations
 
-Run `npm run build`, then run `node bin/web-template.mjs`. The server accepts connections on TCP endpoint `1020` by default.
-Build a local image with `docker build -t web-template .`.
-Run `docker compose up --build -d` to publish TCP endpoint `1020` on host address `0.0.0.0`.
-Run `docker compose down` to stop the container.
-
-> **Template setup — update these values after you create a web application repository.**
->
-> The GHCR workflow publishes version-tagged images. Set the image visibility and pull access.
->
-> The workflow builds `linux/amd64`. Confirm or change the supported architectures. Name the owner for build inputs and architecture decisions.
-
-Deploy with an approved version tag and its recorded SHA-256 digest. Image publication does not deploy the site.
+Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose up --build -d` to build and start the container on port `1020`. Run `docker compose down` to stop it.
 
 ## Routes
 
-| Method        | Path                       | Result                                            |
-| ------------- | -------------------------- | ------------------------------------------------- |
-| `GET`         | `/`                        | Serves `public/index.html`.                       |
-| `GET`         | `/client.js`               | Serves `dist/client.js`.                          |
-| `GET`         | `/styles.css`              | Serves the page styles.                           |
-| `GET`         | `/manifest.webmanifest`    | Serves app install metadata.                      |
-| `GET`         | `/service-worker.js`       | Serves the offline app shell worker.              |
-| `GET`         | `/icons/*`                 | Serves the template app icons.                    |
-| `GET`         | `/screenshots/*`           | Serves desktop and mobile app previews.           |
-| `GET`         | `/health`                  | Returns `{"status":"ok"}`.                        |
-| `GET`         | `/ready`                   | Returns `{"status":"ready"}`.                     |
-| `POST`        | `/api/examples/:exampleId` | Validates an example request or returns HTTP 400. |
-| Other methods | `/` and `/client.js`       | Returns HTTP 405.                                 |
-| `GET`         | Other paths                | Returns HTTP 404.                                 |
+| Method        | Path                       | Result                            |
+| ------------- | -------------------------- | --------------------------------- |
+| `GET`         | `/`                        | Serves the app page.              |
+| `GET`         | `/client.js`               | Serves the browser bundle.        |
+| `GET`         | `/styles.css`              | Serves the page styles.           |
+| `GET`         | `/manifest.webmanifest`    | Serves app install metadata.      |
+| `GET`         | `/service-worker.js`       | Serves the offline worker.        |
+| `GET`         | `/icons/*`                 | Serves the template icons.        |
+| `GET`         | `/screenshots/*`           | Serves the app preview images.    |
+| `GET`         | `/health`                  | Returns `{"status":"ok"}`.        |
+| `GET`         | `/ready`                   | Returns `{"status":"ready"}`.     |
+| `POST`        | `/api/examples/:exampleId` | Validates an API example request. |
+| Other methods | `/` and asset routes       | Return HTTP 405.                  |
+| `GET`         | Other paths                | Returns HTTP 404.                 |
 
 ## Assets
 
-Keep source assets in `public/`. The build creates `dist/client.js`. The manifest, icons, preview images, and offline worker provide the installable app setup. Read the [web application guide](docs/README.md) before you replace those assets.
-Keep generated files out of `public/`. The image includes the page and browser bundle.
+Keep source assets in `public/`. The build creates `dist/client.js` and `dist/service-worker.js`. The app page, manifest, icons, styles, and preview images come from `public/`.
 
 ## Development server
 
-Run `npm run build`, then run `node bin/web-template.mjs`.
-Run `npm run puppeteer` to install Chrome. Start the server, then run `npm run screenshots` and `npm run lighthouse`. The files go to ignored `artifacts/`. Set `WEB_URL` or `SCREENSHOT_PATH` to change the screenshot target or file.
+Run `npm run build`, then run `node bin/web-template.mjs`. Run `npm run puppeteer` to install Chrome before browser checks. See [browser validation](docs/web-application.md#browser-validation).
 
 ## Build
 
-Run `npm run build` to bundle `src/frontend/client-entry.mjs` as `dist/client.js`.
-The `npm test` command runs the repository checks. Run `npm run build` to create the generated output, which does not belong in source control.
+Run `npm run build` to bundle `src/frontend/client-entry.mjs` and the worker entry into `dist/`. Run `npm test` to validate the repository.
 
 ## Deployment
 
-The repository owns the application, image, and publication configuration.
-Publication does not deploy or start the site. Use an approved GitOps handoff for deployment and rollback.
+The GHCR image contains this web app. The workflow publishes `ghcr.io/eliware/web-template` for version tags that match `package.json`. Set package visibility and pull access in GitHub. The repository owner maintains the Dockerfile and the `linux/amd64` build target. Publication does not deploy the app. Use an approved version tag and its recorded SHA-256 digest for deployment.
 
 ## Support
 

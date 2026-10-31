@@ -1,5 +1,13 @@
 # Release Notes
 
+## 15.1.0 — 2026-10-31
+
+### Changed
+
+- Set the template package version to 15.1.0.
+- Update Eliware Test to 15.1.0, Lighthouse to 13.6.0, and webpack-cli to 7.3.1.
+- Expand the web application guide with configuration, route, API, offline, browser, container, and deployment details.
+
 ## 15.0.1 — 2026-10-26
 
 ### Added
