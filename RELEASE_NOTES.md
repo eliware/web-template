@@ -6,7 +6,9 @@
 
 - Set the template package version to 15.1.0.
 - Update Eliware Test to 15.1.0, Lighthouse to 13.6.0, and webpack-cli to 7.3.1.
-- Expand the web application guide with configuration, route, API, offline, browser, container, and deployment details.
+- Refresh the transitive dependencies in the lockfile.
+- Expand the web application guide with setup, configuration, routes, API, offline behavior, browser checks, containers, and deployment.
+- Streamline the root README and contributor guidance to match the repository conventions.
 
 ## 15.0.1 — 2026-10-26
 
