@@ -1,4 +1,4 @@
-FROM node:26-bookworm-slim AS build
+FROM ghcr.io/eliware/centos10-node26:latest AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -7,7 +7,7 @@ COPY webpack.config.mjs ./webpack.config.mjs
 COPY src ./src
 RUN npm run build
 
-FROM node:26-bookworm-slim
+FROM ghcr.io/eliware/centos10-node26:latest
 
 ENV NODE_ENV=production
 WORKDIR /app

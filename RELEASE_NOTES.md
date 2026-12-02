@@ -7,6 +7,7 @@
 - Prepare package version 16.0.0 with Eliware Test and Eliware Common 16.0.0.
 - Update dotenv, Fastify, Puppeteer, and webpack to their latest declared releases.
 - Refresh transitive dependencies in the lockfile.
+- Use the Eliware CentOS 10 Node.js 26 image for both container stages.
 
 ## 15.1.0 — 2026-10-31
 

@@ -157,6 +157,7 @@ Stop the container with `docker compose down`.
 
 You can also build an image with `docker build -t web-template .`.
 The image uses Node.js 26 and runs the server as the unprivileged `node` user.
+Both container stages use the `ghcr.io/eliware/centos10-node26` base image.
 
 ## GHCR publication and deployment
 
