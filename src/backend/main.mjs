@@ -9,10 +9,12 @@ export default async function startWebApplication(dependencies) {
   });
   dependencies.registerNotFoundHandler(server);
   dependencies.registerApiExampleRoutes(server);
-  dependencies.registerStatusRoutes(server);
+  const readiness = { ready: false };
+  dependencies.registerStatusRoutes(server, readiness);
   const shutdownHook = dependencies.createShutdownHook({ server, log });
   dependencies.registerSignals({ log, shutdownHook });
   await server.listen({ port: tcpEndpoint, host: "0.0.0.0" });
+  readiness.ready = true;
   log.info(`Web application accepts connections on TCP endpoint ${tcpEndpoint}`);
   return server;
 }

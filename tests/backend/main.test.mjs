@@ -9,11 +9,19 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
   const log = { info: jest.fn() };
   const signals = {};
   const shutdown = jest.fn();
+  let readiness;
+  let initialReadiness;
   return {
     server,
     log,
     signals,
     shutdown,
+    get readiness() {
+      return readiness;
+    },
+    get initialReadiness() {
+      return initialReadiness;
+    },
     values: {
       loadConfig: jest.fn(() => configuration),
       createLogger: jest.fn(() => log),
@@ -23,7 +31,10 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
       registerWebRoutes: jest.fn(),
       registerNotFoundHandler: jest.fn(),
       registerApiExampleRoutes: jest.fn(),
-      registerStatusRoutes: jest.fn(),
+      registerStatusRoutes: jest.fn((_server, state) => {
+        readiness = state;
+        initialReadiness = state.ready;
+      }),
       createShutdownHook: jest.fn(() => shutdown),
       resolve: jest.fn((path) => `/app/${path}`),
     },
@@ -45,12 +56,14 @@ test.each([
   });
   expect(deps.values.registerNotFoundHandler).toHaveBeenCalledWith(deps.server);
   expect(deps.values.registerApiExampleRoutes).toHaveBeenCalledWith(deps.server);
-  expect(deps.values.registerStatusRoutes).toHaveBeenCalledWith(deps.server);
+  expect(deps.values.registerStatusRoutes).toHaveBeenCalledWith(deps.server, deps.readiness);
+  expect(deps.initialReadiness).toBe(false);
   expect(deps.values.createShutdownHook).toHaveBeenCalledWith({
     server: deps.server,
     log: deps.log,
   });
   expect(deps.server.listen).toHaveBeenCalledWith({ port: tcpEndpoint, host: "0.0.0.0" });
+  expect(deps.readiness.ready).toBe(true);
   expect(typeof deps.signals.shutdownHook).toBe("function");
   expect(deps.signals.shutdownHook).toBe(deps.shutdown);
 });

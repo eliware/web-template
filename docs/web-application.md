@@ -41,6 +41,7 @@ Copy `.env.example` to `.env`, then uncomment or edit its values.
 
 The server rejects an invalid `PORT` value before it opens a connection.
 The `LOG_LEVEL` value sets the minimum level for application log messages.
+The readiness route returns HTTP 503 until the server starts listening.
 
 The package version, repository URLs, and release tags are metadata or deployment settings.
 They do not change the runtime server configuration.
@@ -49,23 +50,23 @@ They do not change the runtime server configuration.
 
 The server serves the app page, built browser files, public assets, API example, and status routes.
 
-| Method | Path                                    | Result                                     |
-| ------ | --------------------------------------- | ------------------------------------------ |
-| `GET`  | `/`                                     | Serves `public/index.html`.                |
-| `GET`  | `/client.js`                            | Serves `dist/client.js`.                   |
-| `GET`  | `/styles.css`                           | Serves `public/styles.css`.                |
-| `GET`  | `/service-worker.js`                    | Serves `dist/service-worker.js`.           |
-| `GET`  | `/manifest.webmanifest`                 | Serves app install metadata.               |
-| `GET`  | `/icons/template.svg`                   | Serves the general app icon.               |
-| `GET`  | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.         |
-| `GET`  | `/icons/template-192.png`               | Serves the 192 by 192 pixel icon.          |
-| `GET`  | `/icons/template-512.png`               | Serves the 512 by 512 pixel icon.          |
-| `GET`  | `/icons/template-maskable-512.png`      | Serves the 512 by 512 pixel maskable icon. |
-| `GET`  | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                |
-| `GET`  | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                 |
-| `GET`  | `/health`                               | Returns `{"status":"ok"}`.                 |
-| `GET`  | `/ready`                                | Returns `{"status":"ready"}`.              |
-| `POST` | `/api/examples/:exampleId`              | Validates and returns an API example.      |
+| Method | Path                                    | Result                                          |
+| ------ | --------------------------------------- | ----------------------------------------------- |
+| `GET`  | `/`                                     | Serves `public/index.html`.                     |
+| `GET`  | `/client.js`                            | Serves `dist/client.js`.                        |
+| `GET`  | `/styles.css`                           | Serves `public/styles.css`.                     |
+| `GET`  | `/service-worker.js`                    | Serves `dist/service-worker.js`.                |
+| `GET`  | `/manifest.webmanifest`                 | Serves app install metadata.                    |
+| `GET`  | `/icons/template.svg`                   | Serves the general app icon.                    |
+| `GET`  | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.              |
+| `GET`  | `/icons/template-192.png`               | Serves the 192 by 192 pixel icon.               |
+| `GET`  | `/icons/template-512.png`               | Serves the 512 by 512 pixel icon.               |
+| `GET`  | `/icons/template-maskable-512.png`      | Serves the 512 by 512 pixel maskable icon.      |
+| `GET`  | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                     |
+| `GET`  | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                      |
+| `GET`  | `/health`                               | Returns `{"status":"ok"}`.                      |
+| `GET`  | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200. |
+| `POST` | `/api/examples/:exampleId`              | Validates and returns an API example.           |
 
 Unsupported methods on page and asset routes return HTTP 405.
 Unknown paths return HTTP 404.

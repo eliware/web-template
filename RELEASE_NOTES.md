@@ -17,6 +17,7 @@
 ### Fixed
 
 - Wait for screenshot cache writes before returning image responses, while preserving online responses when caching fails.
+- Return HTTP 503 from the readiness route until the server starts listening.
 
 ## 15.1.0 — 2026-10-31
 
