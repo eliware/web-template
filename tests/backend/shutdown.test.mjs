@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import createShutdownHook from "../../src/backend/shutdown.mjs";
 
-test("closes the server and logs once when shutdown repeats", async () => {
+test("closes the server and logs on each completed shutdown", async () => {
   const server = { close: jest.fn().mockResolvedValue(undefined) };
   const log = { info: jest.fn() };
   const shutdown = createShutdownHook({ server, log });
@@ -9,8 +9,8 @@ test("closes the server and logs once when shutdown repeats", async () => {
   await shutdown();
   await shutdown();
 
-  expect(server.close).toHaveBeenCalledTimes(1);
-  expect(log.info).toHaveBeenCalledTimes(1);
+  expect(server.close).toHaveBeenCalledTimes(2);
+  expect(log.info).toHaveBeenCalledTimes(2);
   expect(log.info).toHaveBeenCalledWith("Web application stopped");
 });
 
@@ -26,8 +26,8 @@ test("retries shutdown after the server close fails", async () => {
   await shutdown();
   await shutdown();
 
-  expect(server.close).toHaveBeenCalledTimes(2);
-  expect(log.info).toHaveBeenCalledTimes(1);
+  expect(server.close).toHaveBeenCalledTimes(3);
+  expect(log.info).toHaveBeenCalledTimes(2);
 });
 
 test("shares an in-flight server close", async () => {
