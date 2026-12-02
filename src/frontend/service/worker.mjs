@@ -2,7 +2,7 @@ const cacheName = "web-template-shell-v1";
 const cachePrefix = "web-template-shell-";
 const appShell = ["/", "/client.js", "/styles.css", "/manifest.webmanifest", "/icons/template.svg"];
 
-export function installOfflineShell(scope) {
+export default function installOfflineShell(scope) {
   scope.addEventListener("install", (event) => {
     event.waitUntil(
       scope.caches

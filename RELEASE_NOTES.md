@@ -1,5 +1,13 @@
 # Release Notes
 
+## 16.0.0 — 2026-12-02
+
+### Changed
+
+- Prepare package version 16.0.0 with Eliware Test and Eliware Common 16.0.0.
+- Update dotenv, Fastify, Puppeteer, and webpack to their latest declared releases.
+- Refresh transitive dependencies in the lockfile.
+
 ## 15.1.0 — 2026-10-31
 
 ### Changed
