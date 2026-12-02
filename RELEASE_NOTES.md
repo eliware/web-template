@@ -9,8 +9,10 @@
 - Update dotenv, Fastify, Puppeteer, and webpack, then refresh transitive dependencies.
 - Use the Eliware CentOS 10 Node.js image for build and runtime containers.
 - Align implementation exports and tests with Eliware Test 16 conventions.
+- Separate page and asset route metadata from path lookup.
 - Tighten environment file ignore rules to allow only `.env.example` files.
 - Update README and application guidance for build steps, log levels, and the latest published image.
+- Clarify browser audit results, screenshot output, and unsupported route methods.
 
 ### Fixed
 

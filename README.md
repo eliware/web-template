@@ -67,20 +67,25 @@ Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose u
 
 ## Routes
 
-| Method        | Path                       | Result                            |
-| ------------- | -------------------------- | --------------------------------- |
-| `GET`         | `/`                        | Serves the app page.              |
-| `GET`         | `/client.js`               | Serves the browser bundle.        |
-| `GET`         | `/styles.css`              | Serves the page styles.           |
-| `GET`         | `/manifest.webmanifest`    | Serves app install metadata.      |
-| `GET`         | `/service-worker.js`       | Serves the offline worker.        |
-| `GET`         | `/icons/*`                 | Serves the template icons.        |
-| `GET`         | `/screenshots/*`           | Serves the app preview images.    |
-| `GET`         | `/health`                  | Returns `{"status":"ok"}`.        |
-| `GET`         | `/ready`                   | Returns `{"status":"ready"}`.     |
-| `POST`        | `/api/examples/:exampleId` | Validates an API example request. |
-| Other methods | `/` and asset routes       | Return HTTP 405.                  |
-| `GET`         | Other paths                | Returns HTTP 404.                 |
+| Method        | Path                                    | Result                             |
+| ------------- | --------------------------------------- | ---------------------------------- |
+| `GET`         | `/`                                     | Serves the app page.               |
+| `GET`         | `/client.js`                            | Serves the browser bundle.         |
+| `GET`         | `/styles.css`                           | Serves the page styles.            |
+| `GET`         | `/manifest.webmanifest`                 | Serves app install metadata.       |
+| `GET`         | `/service-worker.js`                    | Serves the offline worker.         |
+| `GET`         | `/icons/template.svg`                   | Serves the general app icon.       |
+| `GET`         | `/icons/template-maskable.svg`          | Serves the scalable maskable icon. |
+| `GET`         | `/icons/template-192.png`               | Serves the 192 pixel app icon.     |
+| `GET`         | `/icons/template-512.png`               | Serves the 512 pixel app icon.     |
+| `GET`         | `/icons/template-maskable-512.png`      | Serves the maskable app icon.      |
+| `GET`         | `/screenshots/web-template-desktop.png` | Serves the desktop preview.        |
+| `GET`         | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.         |
+| `GET`         | `/health`                               | Returns `{"status":"ok"}`.         |
+| `GET`         | `/ready`                                | Returns `{"status":"ready"}`.      |
+| `POST`        | `/api/examples/:exampleId`              | Validates an API example request.  |
+| Other methods | Listed page and asset paths             | Return HTTP 405.                   |
+| `GET`         | Other paths                             | Returns HTTP 404.                  |
 
 ## Assets
 

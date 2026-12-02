@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { isAbsolute, relative, resolve, sep } from "node:path";
+import resolveAssetPath from "./path-policy.mjs";
 import readAsset from "./reader.mjs";
 
 export default function readRouteAsset(route, { publicRoot, buildRoot, read = readFile }) {
@@ -10,17 +10,6 @@ export default function readRouteAsset(route, { publicRoot, buildRoot, read = re
   if (typeof root !== "string" || typeof route.file !== "string")
     throw new TypeError("asset route must include a configured root and file");
 
-  const assetRoot = resolve(root);
-  const assetPath = resolve(assetRoot, route.file);
-  const relativePath = relative(assetRoot, assetPath);
-  if (
-    relativePath === "" ||
-    relativePath === ".." ||
-    relativePath.startsWith(`..${sep}`) ||
-    isAbsolute(relativePath)
-  ) {
-    throw new RangeError("asset path must stay within its configured root");
-  }
-
+  const assetPath = resolveAssetPath(root, route.file);
   return readAsset(assetPath, read);
 }

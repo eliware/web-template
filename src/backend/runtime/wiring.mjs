@@ -6,6 +6,7 @@ import loadRuntimeConfig from "./config.mjs";
 import createWebServer from "../server.mjs";
 import createShutdownHook from "../shutdown.mjs";
 import registerStatusRoutes from "../status-routes.mjs";
+import registerNotFoundHandler from "../not-found.mjs";
 
 export const runtimeDependencies = {
   loadConfig: loadRuntimeConfig,
@@ -15,6 +16,7 @@ export const runtimeDependencies = {
   createServer: createWebServer,
   registerWebRoutes,
   registerApiExampleRoutes,
+  registerNotFoundHandler,
   createShutdownHook,
   registerStatusRoutes,
   resolve,

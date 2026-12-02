@@ -32,18 +32,6 @@ test("returns no asset for a missing route", async () => {
   expect(read).not.toHaveBeenCalled();
 });
 
-test("rejects route files outside their configured asset root", async () => {
-  const read = jest.fn();
-
-  expect(() =>
-    readRouteAsset(
-      { root: "public", file: "../../private/secret.txt" },
-      { publicRoot: "public", buildRoot: "dist", read },
-    ),
-  ).toThrow("asset path must stay within its configured root");
-  expect(read).not.toHaveBeenCalled();
-});
-
 test.each([[{ root: "unknown", file: "asset.txt" }], [{ root: "public" }]])(
   "rejects incomplete asset route metadata: %p",
   (route) => {

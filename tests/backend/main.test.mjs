@@ -21,6 +21,7 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
       registerSignals: jest.fn((value) => Object.assign(signals, value)),
       createServer: jest.fn(() => server),
       registerWebRoutes: jest.fn(),
+      registerNotFoundHandler: jest.fn(),
       registerApiExampleRoutes: jest.fn(),
       registerStatusRoutes: jest.fn(),
       createShutdownHook: jest.fn(() => shutdown),
@@ -42,6 +43,7 @@ test.each([
     publicRoot: "/app/public",
     buildRoot: "/app/dist",
   });
+  expect(deps.values.registerNotFoundHandler).toHaveBeenCalledWith(deps.server);
   expect(deps.values.registerApiExampleRoutes).toHaveBeenCalledWith(deps.server);
   expect(deps.values.registerStatusRoutes).toHaveBeenCalledWith(deps.server);
   expect(deps.values.createShutdownHook).toHaveBeenCalledWith({

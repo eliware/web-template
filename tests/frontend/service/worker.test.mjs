@@ -8,14 +8,16 @@ function createScope() {
     "web-template-shell-v1",
     "another-app-offline-cache",
   ]);
+  const cache = {
+    addAll: jest.fn().mockResolvedValue(undefined),
+    put: jest.fn(),
+  };
   return {
     addEventListener: (name, callback) => listeners.set(name, callback),
     listeners,
     caches: {
-      open: jest.fn().mockResolvedValue({
-        addAll: jest.fn().mockResolvedValue(undefined),
-        put: jest.fn(),
-      }),
+      open: jest.fn().mockResolvedValue(cache),
+      shell: cache,
       keys: jest.fn().mockImplementation(async () => [...cacheNames]),
       delete: jest.fn().mockImplementation(async (name) => cacheNames.delete(name)),
       match: jest.fn().mockResolvedValue(undefined),
@@ -41,7 +43,14 @@ test("installs and activates the cached app shell", async () => {
   const installEvent = createEvent();
   scope.listeners.get("install")(installEvent);
   await installEvent.waitUntil.mock.calls[0][0];
-  expect(scope.caches.open.mock.results[0].value).resolves.toBeDefined();
+  expect(scope.caches.open).toHaveBeenCalledWith("web-template-shell-v1");
+  expect(scope.caches.shell.addAll).toHaveBeenCalledWith([
+    "/",
+    "/client.js",
+    "/styles.css",
+    "/manifest.webmanifest",
+    "/icons/template.svg",
+  ]);
   expect(scope.skipWaiting).toHaveBeenCalled();
 
   const activateEvent = createEvent();

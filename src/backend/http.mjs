@@ -16,7 +16,4 @@ export default function registerWebRoutes(server, options) {
   server.all("/icons/template-maskable-512.png", handleAssetRoute);
   server.all("/screenshots/web-template-desktop.png", handleAssetRoute);
   server.all("/screenshots/web-template-mobile.png", handleAssetRoute);
-  server.setNotFoundHandler((_request, reply) =>
-    reply.code(404).type("text/plain").send("Not found"),
-  );
 }

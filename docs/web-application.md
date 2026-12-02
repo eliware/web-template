@@ -130,14 +130,15 @@ npm run screenshots
 npm run lighthouse
 ```
 
-The screenshot command saves desktop and mobile images under the ignored `artifacts/` directory.
+The screenshot command saves one full-page image to `artifacts/home.png` by default.
 Set `WEB_URL` to change the server address.
 Set `SCREENSHOT_PATH` to select a screenshot output file.
 
 The Lighthouse command writes its report to `artifacts/lighthouse.json`.
 It checks performance, best practices, SEO, and accessibility.
 Puppeteer then checks the manifest, install icons, preview images, worker control, and offline page load.
-The audit passes when each check passes and the Accessibility score is at least 95 out of 100.
+The Puppeteer audit passes when each browser check passes. Lighthouse records category scores in its report.
+
 These browser checks run outside `npm test` and CI.
 Stop the server after browser validation.
 

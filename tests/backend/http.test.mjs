@@ -48,16 +48,14 @@ test("rejects unsupported methods for registered asset routes", async () => {
   expect(result.body).toBe("Method not allowed");
 });
 
-test("returns not found for an unknown route and an unavailable asset", async () => {
+test("returns not found for an unavailable asset", async () => {
   const error = Object.assign(new Error("missing"), { code: "ENOENT" });
   const read = jest.fn().mockRejectedValue(error);
   const app = createServer({ read });
 
-  for (const url of ["/private", "/"]) {
-    const result = await app.inject({ method: "GET", url });
-    expect(result.statusCode).toBe(404);
-    expect(result.headers["content-type"]).toContain("text/plain");
-    expect(result.body).toBe("Not found");
-  }
+  const result = await app.inject({ method: "GET", url: "/" });
+  expect(result.statusCode).toBe(404);
+  expect(result.headers["content-type"]).toContain("text/plain");
+  expect(result.body).toBe("Not found");
   expect(read).toHaveBeenCalledTimes(1);
 });

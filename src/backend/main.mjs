@@ -7,6 +7,7 @@ export default async function startWebApplication(dependencies) {
     publicRoot: dependencies.resolve("public"),
     buildRoot: dependencies.resolve("dist"),
   });
+  dependencies.registerNotFoundHandler(server);
   dependencies.registerApiExampleRoutes(server);
   dependencies.registerStatusRoutes(server);
   const shutdownHook = dependencies.createShutdownHook({ server, log });
