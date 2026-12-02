@@ -92,16 +92,53 @@ test("serves a cached app asset", async () => {
   expect(scope.fetch).not.toHaveBeenCalled();
 });
 
-test("fetches an uncached asset and stores screenshot responses", async () => {
+test("stores an uncached screenshot before returning its response", async () => {
   const scope = createScope();
+  let finishCacheWrite;
+  const cacheWrite = new Promise((resolve) => {
+    finishCacheWrite = resolve;
+  });
+  let signalCacheWrite;
+  const cacheWriteStarted = new Promise((resolve) => {
+    signalCacheWrite = resolve;
+  });
+  const cache = {
+    put: jest.fn(() => {
+      signalCacheWrite();
+      return cacheWrite;
+    }),
+  };
+  const response = { ok: true, clone: () => "copy" };
+  scope.caches.open.mockResolvedValue(cache);
+  scope.fetch.mockResolvedValue(response);
   installOfflineShell(scope);
   const event = createEvent({ method: "GET", url: "http://localhost/screenshots/preview.png" });
   scope.listeners.get("fetch")(event);
-  await expect(event.respondWith.mock.calls[0][0]).resolves.toEqual({
-    ok: true,
-    clone: expect.any(Function),
+  const result = event.respondWith.mock.calls[0][0];
+  let responseReturned = false;
+  result.then(() => {
+    responseReturned = true;
   });
+  await cacheWriteStarted;
+  expect(cache.put).toHaveBeenCalledWith(event.request, "copy");
+  expect(responseReturned).toBe(false);
+  finishCacheWrite();
+  await expect(result).resolves.toBe(response);
   expect(scope.fetch).toHaveBeenCalledWith(event.request);
+});
+
+test("returns an online screenshot when caching fails", async () => {
+  const scope = createScope();
+  const response = { ok: true, clone: () => "copy" };
+  scope.caches.open.mockResolvedValue({
+    put: jest.fn().mockRejectedValue(new Error("cache failed")),
+  });
+  scope.fetch.mockResolvedValue(response);
+  installOfflineShell(scope);
+  const event = createEvent({ method: "GET", url: "http://localhost/screenshots/preview.png" });
+  scope.listeners.get("fetch")(event);
+
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe(response);
 });
 
 test("fetches a failed response without caching it", async () => {

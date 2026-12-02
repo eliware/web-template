@@ -43,7 +43,13 @@ export default function installOfflineShell(scope) {
         return scope.fetch(event.request).then((response) => {
           if (response.ok && requestUrl.pathname.startsWith("/screenshots/")) {
             const copy = response.clone();
-            scope.caches.open(cacheName).then((cache) => cache.put(event.request, copy));
+            return scope.caches
+              .open(cacheName)
+              .then((cache) => cache.put(event.request, copy))
+              .then(
+                () => response,
+                () => response,
+              );
           }
           return response;
         });

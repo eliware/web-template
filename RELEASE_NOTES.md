@@ -9,6 +9,10 @@
 - Refresh transitive dependencies in the lockfile.
 - Use the Eliware CentOS 10 Node.js 26 image for both container stages.
 
+### Fixed
+
+- Wait for offline screenshot cache writes before returning image responses.
+
 ## 15.1.0 — 2026-10-31
 
 ### Changed
