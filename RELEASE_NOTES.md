@@ -10,7 +10,7 @@
 - Use the Eliware CentOS 10 Node.js image for build and runtime containers.
 - Align implementation exports and tests with Eliware Test 16 conventions.
 - Tighten environment file ignore rules to allow only `.env.example` files.
-- Update README and container guidance for current build steps and the latest published image.
+- Update README and application guidance for build steps, log levels, and the latest published image.
 
 ### Fixed
 

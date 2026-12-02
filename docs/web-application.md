@@ -34,10 +34,10 @@ Open `http://localhost:1020/` to view the app. The server listens on port `1020`
 The server reads optional values from the process environment and the `.env` file.
 Copy `.env.example` to `.env`, then uncomment or edit its values.
 
-| Name        | Required | Default | Accepted values                                                  |
-| ----------- | -------- | ------- | ---------------------------------------------------------------- |
-| `PORT`      | No       | `1020`  | An integer from `1` through `65535`.                             |
-| `LOG_LEVEL` | No       | `info`  | `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. |
+| Name        | Required | Default | Accepted values                                 |
+| ----------- | -------- | ------- | ----------------------------------------------- |
+| `PORT`      | No       | `1020`  | An integer from `1` through `65535`.            |
+| `LOG_LEVEL` | No       | `info`  | A level supported by the Eliware Common logger. |
 
 The server rejects an invalid `PORT` value before it opens a connection.
 The `LOG_LEVEL` value sets the minimum level for application log messages.

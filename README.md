@@ -59,7 +59,7 @@ Keep credentials, private data, and runtime state out of Git. Store secret value
 
 ## Configuration
 
-Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to configure Fastify logging. It defaults to `info`.
+Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to control application log output. It defaults to `info`.
 
 ## Operations
 
