@@ -4,14 +4,17 @@
 
 ### Changed
 
-- Prepare package version 16.0.0 with Eliware Test and Eliware Common 16.0.0.
-- Update dotenv, Fastify, Puppeteer, and webpack to their latest declared releases.
-- Refresh transitive dependencies in the lockfile.
-- Use the Eliware CentOS 10 Node.js 26 image for both container stages.
+- Set the package and specification versions to 16.0.0.
+- Update Eliware Test and Eliware Common to 16.0.0.
+- Update dotenv, Fastify, Puppeteer, and webpack, then refresh transitive dependencies.
+- Use the Eliware CentOS 10 Node.js image for build and runtime containers.
+- Align implementation exports and tests with Eliware Test 16 conventions.
+- Tighten environment file ignore rules to allow only `.env.example` files.
+- Update README and container guidance for current build steps and the latest published image.
 
 ### Fixed
 
-- Wait for offline screenshot cache writes before returning image responses.
+- Wait for screenshot cache writes before returning image responses, while preserving online responses when caching fails.
 
 ## 15.1.0 — 2026-10-31
 
