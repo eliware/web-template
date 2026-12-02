@@ -87,6 +87,8 @@ Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose u
 | Other methods | Listed page and asset paths             | Return HTTP 405.                                |
 | `GET`         | Other paths                             | Returns HTTP 404.                               |
 
+`/health` confirms that the server responds. Use `/ready` to confirm that startup has completed.
+
 ## Assets
 
 Keep source assets in `public/`. The build creates `dist/client.js` and `dist/service-worker.js`. The app page, manifest, icons, styles, and preview images come from `public/`.

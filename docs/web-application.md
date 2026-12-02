@@ -70,6 +70,7 @@ The server serves the app page, built browser files, public assets, API example,
 
 Unsupported methods on page and asset routes return HTTP 405.
 Unknown paths return HTTP 404.
+`/health` confirms that the server responds. `/ready` returns HTTP 503 until startup completes.
 
 The API example accepts a lowercase letter, digit, or hyphen in `exampleId`.
 The ID must contain between 1 and 40 characters.
