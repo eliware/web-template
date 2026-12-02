@@ -88,11 +88,11 @@ Keep source assets in `public/`. The build creates `dist/client.js` and `dist/se
 
 ## Development server
 
-Run `npm run build`, then run `node bin/web-template.mjs`. Run `npm run puppeteer` to install Chrome before browser checks. See [browser validation](docs/web-application.md#browser-validation).
+Run `npm run puppeteer` to install Chrome before browser checks. See [browser validation](docs/web-application.md#browser-validation).
 
 ## Build
 
-Run `npm run build` to bundle `src/frontend/client-entry.mjs` and the worker entry into `dist/`. Run `npm test` to validate the repository.
+The webpack build bundles `src/frontend/client-entry.mjs` and the worker entry into `dist/`.
 
 ## Deployment
 
