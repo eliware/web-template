@@ -5,21 +5,25 @@
 ### Changed
 
 - Set the package and specification versions to 16.0.0.
-- Update Eliware Test and Eliware Common to 16.0.0.
-- Update dotenv, Fastify, Puppeteer, and webpack, then refresh transitive dependencies.
+- Update Eliware Test and Eliware Common to 16.0.0. Upgrade dotenv, Fastify, Puppeteer, webpack, and transitive dependencies.
 - Use the Eliware CentOS 10 Node.js image for build and runtime containers.
-- Align implementation exports and tests with Eliware Test 16 conventions.
-- Separate page and asset route metadata from path lookup.
-- Tighten environment file ignore rules to allow only `.env.example` files.
-- Update README and application guidance for build steps, log levels, and the latest published image.
-- Clarify browser audit results, screenshot output, and unsupported route methods.
+- Align native ESM exports and aggregate validation with Eliware Test 16 conventions.
+- Allow only `.env.example` files at any directory depth.
+- Refactor backend route handling, API validation, asset serving, and application wiring into focused modules.
+- Update the README and web application guide for configuration, routes, browser checks, containers, and image publication.
 
 ### Fixed
 
-- Wait for screenshot cache writes before returning image responses, while preserving online responses when caching fails.
-- Return HTTP 503 from the readiness route until the server starts listening.
-- Reject unsupported `LOG_LEVEL` values before server startup.
-- Return HTTP 503 for uncached app assets when the network is unavailable.
+- Reject invalid ports, unsupported log levels, and unavailable asset roots before server startup.
+- Reject asset paths that resolve outside their configured roots.
+- Return HTTP 405 for unsupported methods on known routes and HTTP 404 for unknown paths.
+- Report application readiness only after the server starts listening.
+- Limit offline caching to the app shell and selected preview images. Return HTTP 503 when an uncached asset is unavailable offline.
+- Wait for screenshot cache writes while preserving online responses when caching fails.
+- Support browsers without the offline worker and report offline audit results accurately.
+- Check expected app content during offline audits.
+- Make shutdown cleanup repeatable and remove signal handlers after startup failures.
+- Enforce API example response limits for descriptions and source values.
 
 ## 15.1.0 — 2026-10-31
 
