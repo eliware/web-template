@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import puppeteer from "puppeteer";
+import writePwaAuditReport from "../src/backend/pwa-audit/report.mjs";
 
 const baseUrl = new URL("/", process.env.WEB_URL ?? "http://127.0.0.1:1020/");
 const checks = [];
@@ -82,9 +83,4 @@ try {
   await browser.close();
 }
 
-for (const check of checks) {
-  process.stdout.write(
-    `${check.passed ? "PASS" : "FAIL"} ${check.name}${check.detail ? `: ${check.detail}` : ""}\n`,
-  );
-}
-if (checks.some((check) => !check.passed)) process.exitCode = 1;
+writePwaAuditReport(checks);

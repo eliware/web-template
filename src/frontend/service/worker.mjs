@@ -1,3 +1,5 @@
+import registerOfflineFetchHandler from "./fetch-handler.mjs";
+
 const cacheName = "web-template-shell-v1";
 const cachePrefix = "web-template-shell-";
 const appShell = ["/", "/client.js", "/styles.css", "/manifest.webmanifest", "/icons/template.svg"];
@@ -27,33 +29,5 @@ export default function installOfflineShell(scope) {
     );
   });
 
-  scope.addEventListener("fetch", (event) => {
-    const requestUrl = new URL(event.request.url);
-    if (event.request.method !== "GET" || requestUrl.origin !== scope.location.origin) return;
-    if (
-      requestUrl.pathname.startsWith("/api/") ||
-      requestUrl.pathname === "/health" ||
-      requestUrl.pathname === "/ready"
-    )
-      return;
-
-    event.respondWith(
-      scope.caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return scope.fetch(event.request).then((response) => {
-          if (response.ok && requestUrl.pathname.startsWith("/screenshots/")) {
-            const copy = response.clone();
-            return scope.caches
-              .open(cacheName)
-              .then((cache) => cache.put(event.request, copy))
-              .then(
-                () => response,
-                () => response,
-              );
-          }
-          return response;
-        });
-      }),
-    );
-  });
+  registerOfflineFetchHandler(scope, cacheName);
 }

@@ -1,5 +1,5 @@
 import loadApplicationConfig from "../config.mjs";
-import loadEnvironmentFile from "../environment-loader.mjs";
+import loadEnvironmentFile from "./environment.mjs";
 
 export default function loadRuntimeConfig({
   environment,

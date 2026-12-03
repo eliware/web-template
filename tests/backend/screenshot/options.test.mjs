@@ -1,23 +1,21 @@
-import { expect, test } from "@jest/globals";
-import resolveScreenshotOptions from "../../../src/backend/screenshot/options.mjs";
+import { expect, jest, test } from "@jest/globals";
 
-test.each([
-  [
-    "explicit options",
-    { url: "https://example.test/", output: "artifacts/example.png" },
-    {
-      url: "https://example.test/",
-      output: "artifacts/example.png",
-    },
-  ],
-  [
-    "default options",
-    undefined,
-    {
-      url: "http://127.0.0.1:1020/",
-      output: "artifacts/home.png",
-    },
-  ],
-])("resolves %s", (_name, input, expected) => {
-  expect(resolveScreenshotOptions(input)).toEqual(expected);
+const resolveScreenshotUrl = jest.fn(() => "http://127.0.0.1:1020/");
+const resolveScreenshotPath = jest.fn(() => "artifacts/home.png");
+jest.unstable_mockModule("../../../src/backend/screenshot/url.mjs", () => ({
+  default: resolveScreenshotUrl,
+}));
+jest.unstable_mockModule("../../../src/backend/screenshot/path.mjs", () => ({
+  default: resolveScreenshotPath,
+}));
+const resolveScreenshotOptions = (await import("../../../src/backend/screenshot/options.mjs"))
+  .default;
+
+test("combines the resolved screenshot URL and output path", () => {
+  expect(resolveScreenshotOptions()).toEqual({
+    url: "http://127.0.0.1:1020/",
+    output: "artifacts/home.png",
+  });
+  expect(resolveScreenshotUrl).toHaveBeenCalledWith(undefined);
+  expect(resolveScreenshotPath).toHaveBeenCalledWith(undefined);
 });

@@ -29,11 +29,9 @@ function createScope() {
   };
 }
 
-function createEvent(request) {
+function createEvent() {
   return {
-    request,
     waitUntil: jest.fn(),
-    respondWith: jest.fn(),
   };
 }
 
@@ -77,85 +75,10 @@ test("does not activate when app shell caching fails", async () => {
   expect(scope.skipWaiting).not.toHaveBeenCalled();
 });
 
-test.each([
-  ["POST", "http://localhost/page"],
-  ["GET", "https://example.com/page"],
-  ["GET", "http://localhost/api/example"],
-  ["GET", "http://localhost/health"],
-  ["GET", "http://localhost/ready"],
-])("does not intercept %s %s", (method, url) => {
+test("registers the fetch handler with the lifecycle listeners", () => {
   const scope = createScope();
   installOfflineShell(scope);
-  const event = createEvent({ method, url });
-  scope.listeners.get("fetch")(event);
-  expect(event.respondWith).not.toHaveBeenCalled();
-});
-
-test("serves a cached app asset", async () => {
-  const scope = createScope();
-  scope.caches.match.mockResolvedValue("cached page");
-  installOfflineShell(scope);
-  const event = createEvent({ method: "GET", url: "http://localhost/" });
-  scope.listeners.get("fetch")(event);
-  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe("cached page");
-  expect(scope.fetch).not.toHaveBeenCalled();
-});
-
-test("stores an uncached screenshot before returning its response", async () => {
-  const scope = createScope();
-  let finishCacheWrite;
-  const cacheWrite = new Promise((resolve) => {
-    finishCacheWrite = resolve;
-  });
-  let signalCacheWrite;
-  const cacheWriteStarted = new Promise((resolve) => {
-    signalCacheWrite = resolve;
-  });
-  const cache = {
-    put: jest.fn(() => {
-      signalCacheWrite();
-      return cacheWrite;
-    }),
-  };
-  const response = { ok: true, clone: () => "copy" };
-  scope.caches.open.mockResolvedValue(cache);
-  scope.fetch.mockResolvedValue(response);
-  installOfflineShell(scope);
-  const event = createEvent({ method: "GET", url: "http://localhost/screenshots/preview.png" });
-  scope.listeners.get("fetch")(event);
-  const result = event.respondWith.mock.calls[0][0];
-  let responseReturned = false;
-  result.then(() => {
-    responseReturned = true;
-  });
-  await cacheWriteStarted;
-  expect(cache.put).toHaveBeenCalledWith(event.request, "copy");
-  expect(responseReturned).toBe(false);
-  finishCacheWrite();
-  await expect(result).resolves.toBe(response);
-  expect(scope.fetch).toHaveBeenCalledWith(event.request);
-});
-
-test("returns an online screenshot when caching fails", async () => {
-  const scope = createScope();
-  const response = { ok: true, clone: () => "copy" };
-  scope.caches.open.mockResolvedValue({
-    put: jest.fn().mockRejectedValue(new Error("cache failed")),
-  });
-  scope.fetch.mockResolvedValue(response);
-  installOfflineShell(scope);
-  const event = createEvent({ method: "GET", url: "http://localhost/screenshots/preview.png" });
-  scope.listeners.get("fetch")(event);
-
-  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe(response);
-});
-
-test("fetches a failed response without caching it", async () => {
-  const scope = createScope();
-  scope.fetch.mockResolvedValue({ ok: false });
-  installOfflineShell(scope);
-  const event = createEvent({ method: "GET", url: "http://localhost/styles.css" });
-  scope.listeners.get("fetch")(event);
-  await expect(event.respondWith.mock.calls[0][0]).resolves.toEqual({ ok: false });
-  expect(scope.caches.open).not.toHaveBeenCalled();
+  expect(scope.listeners.has("install")).toBe(true);
+  expect(scope.listeners.has("activate")).toBe(true);
+  expect(scope.listeners.get("fetch")).toEqual(expect.any(Function));
 });
