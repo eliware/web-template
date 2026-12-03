@@ -183,7 +183,8 @@ docker pull ghcr.io/eliware/web-template:v16.0.0
 Use the version that you approved and published.
 Record the image SHA-256 digest from the completed workflow.
 Publication does not deploy or start the app.
-Use an approved GitOps change to deploy or restore an image by digest.
+This template does not require or configure a GitOps deployment.
+Use the version tag and recorded digest with your project's deployment process when needed.
 
 ## Adapt the template
 

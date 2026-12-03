@@ -67,43 +67,25 @@ Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose u
 
 ## Routes
 
-| Method        | Path                                    | Result                                                   |
-| ------------- | --------------------------------------- | -------------------------------------------------------- |
-| `GET`         | `/`                                     | Serves the app page.                                     |
-| `GET`         | `/client.js`                            | Serves the browser bundle.                               |
-| `GET`         | `/styles.css`                           | Serves the page styles.                                  |
-| `GET`         | `/manifest.webmanifest`                 | Serves app install metadata.                             |
-| `GET`         | `/service-worker.js`                    | Serves the offline worker.                               |
-| `GET`         | `/icons/template.svg`                   | Serves the general app icon.                             |
-| `GET`         | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.                       |
-| `GET`         | `/icons/template-192.png`               | Serves the 192 pixel app icon.                           |
-| `GET`         | `/icons/template-512.png`               | Serves the 512 pixel app icon.                           |
-| `GET`         | `/icons/template-maskable-512.png`      | Serves the maskable app icon.                            |
-| `GET`         | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                              |
-| `GET`         | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                               |
-| `GET`         | `/health`                               | Returns HTTP 503 during startup, then `{"status":"ok"}`. |
-| `GET`         | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200.          |
-| `POST`        | `/api/examples/:exampleId`              | Validates an API example request.                        |
-| Other methods | Listed page and asset paths             | Return HTTP 405.                                         |
-| `GET`         | Other paths                             | Returns HTTP 404.                                        |
-
-`/health` returns HTTP 503 during startup, then confirms that the server responds. Use `/ready` to confirm that startup has completed.
+See the [web application guide](docs/web-application.md#routes-and-api-example) for routes, response codes, and the API example.
 
 ## Assets
 
-Keep source assets in `public/`. The build creates `dist/client.js` and `dist/service-worker.js`. The app page, manifest, icons, styles, and preview images come from `public/`.
+Store source assets in `public/`. See the [web application guide](docs/web-application.md#routes-and-api-example) for served asset paths.
 
 ## Development server
 
-Run `npm run puppeteer` to install Chrome before browser checks. See [browser validation](docs/web-application.md#browser-validation).
+Install Chrome with `npm run puppeteer` before browser checks. See [browser validation](docs/web-application.md#browser-validation).
 
 ## Build
 
-The webpack build bundles `src/frontend/client-entry.mjs` and the worker entry into `dist/`.
+Run `npm run build` to create the browser bundles in `dist/`.
 
 ## Deployment
 
-The GHCR image contains this web app. The workflow publishes `ghcr.io/eliware/web-template` for version tags that match `package.json`. Set package visibility and pull access in GitHub. The repository owner maintains the Dockerfile and the `linux/amd64` build target. Publication does not deploy the app. Use an approved version tag and its recorded SHA-256 digest for deployment.
+The GHCR image contains this web app. The workflow publishes `ghcr.io/eliware/web-template` for version tags that match `package.json`.
+Set package visibility and pull access in GitHub. The repository owner maintains the Dockerfile and the `linux/amd64` build target.
+Publication does not deploy the app. Use an approved version tag and its recorded SHA-256 digest in your project's deployment process.
 
 ## Support
 
