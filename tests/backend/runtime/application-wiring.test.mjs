@@ -6,9 +6,13 @@ import createWebServer from "../../../src/backend/server.mjs";
 import createShutdownHook from "../../../src/backend/shutdown.mjs";
 import registerStatusRoutes from "../../../src/backend/status-routes.mjs";
 import registerNotFoundHandler from "../../../src/backend/not-found.mjs";
+import validateAssetRoots from "../../../src/backend/asset/root-validation.mjs";
+import validateApplicationConfig from "../../../src/backend/config/validation.mjs";
 
 test("composes the production application dependencies", () => {
   expect(applicationDependencies).toEqual({
+    validateAssetRoots,
+    validateConfig: validateApplicationConfig,
     createServer: createWebServer,
     registerWebRoutes,
     registerApiExampleRoutes,

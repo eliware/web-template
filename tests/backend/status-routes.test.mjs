@@ -9,13 +9,19 @@ afterEach(async () => {
   server = undefined;
 });
 
-test("returns an application health response", async () => {
+test("returns not ready from `/ready` until the application starts listening", async () => {
   server = Fastify({ logger: false });
-  registerStatusRoutes(server, { ready: false });
+  const readiness = { ready: false };
+  registerStatusRoutes(server, readiness);
 
-  const result = await server.inject({ method: "GET", url: "/health" });
-  expect(result.statusCode).toBe(200);
-  expect(result.json()).toEqual({ status: "ok" });
+  const starting = await server.inject({ method: "GET", url: "/health" });
+  expect(starting.statusCode).toBe(503);
+  expect(starting.json()).toEqual({ status: "not ready" });
+
+  readiness.ready = true;
+  const started = await server.inject({ method: "GET", url: "/health" });
+  expect(started.statusCode).toBe(200);
+  expect(started.json()).toEqual({ status: "ok" });
 });
 
 test("returns not ready until the application starts listening", async () => {

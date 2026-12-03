@@ -1,6 +1,5 @@
 import Fastify from "fastify";
-import { resolve } from "node:path";
-import { afterEach, expect, jest, test } from "@jest/globals";
+import { afterEach, expect, test } from "@jest/globals";
 import registerWebRoutes from "../../src/backend/http.mjs";
 
 let server;
@@ -24,20 +23,17 @@ function createServer(options = {}) {
 }
 
 test("serves the public page and built client asset", async () => {
-  const read = jest.fn().mockResolvedValue("asset");
-  const app = createServer({ read });
+  const app = createServer();
 
   const page = await app.inject({ method: "GET", url: "/" });
-  expect(read).toHaveBeenCalledWith(resolve("public", "index.html"));
   expect(page.statusCode).toBe(200);
   expect(page.headers["content-type"]).toContain("text/html");
-  expect(page.body).toBe("asset");
+  expect(page.body).toContain("<title>Web Template | Start with a strong foundation</title>");
 
   const client = await app.inject({ method: "GET", url: "/client.js" });
-  expect(read).toHaveBeenLastCalledWith(resolve("dist", "client.js"));
   expect(client.statusCode).toBe(200);
   expect(client.headers["content-type"]).toContain("text/javascript");
-  expect(client.body).toBe("asset");
+  expect(client.body).toContain("Web template client assets loaded.");
 });
 
 test("rejects unsupported methods for registered asset routes", async () => {
@@ -49,13 +45,10 @@ test("rejects unsupported methods for registered asset routes", async () => {
 });
 
 test("returns not found for an unavailable asset", async () => {
-  const error = Object.assign(new Error("missing"), { code: "ENOENT" });
-  const read = jest.fn().mockRejectedValue(error);
-  const app = createServer({ read });
+  const app = createServer({ publicRoot: "missing-public" });
 
   const result = await app.inject({ method: "GET", url: "/" });
   expect(result.statusCode).toBe(404);
   expect(result.headers["content-type"]).toContain("text/plain");
   expect(result.body).toBe("Not found");
-  expect(read).toHaveBeenCalledTimes(1);
 });

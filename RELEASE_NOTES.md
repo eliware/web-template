@@ -18,6 +18,8 @@
 
 - Wait for screenshot cache writes before returning image responses, while preserving online responses when caching fails.
 - Return HTTP 503 from the readiness route until the server starts listening.
+- Reject unsupported `LOG_LEVEL` values before server startup.
+- Return HTTP 503 for uncached app assets when the network is unavailable.
 
 ## 15.1.0 — 2026-10-31
 

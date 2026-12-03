@@ -3,14 +3,13 @@ import registerOfflineFetchHandler from "../../../src/frontend/service/fetch-han
 
 function createScope() {
   const listeners = new Map();
-  const cache = { put: jest.fn() };
+  const cache = { match: jest.fn().mockResolvedValue(undefined), put: jest.fn() };
   return {
     addEventListener: (name, callback) => listeners.set(name, callback),
     listeners,
     caches: {
       open: jest.fn().mockResolvedValue(cache),
       cache,
-      match: jest.fn().mockResolvedValue(undefined),
     },
     fetch: jest.fn().mockResolvedValue({ ok: true, clone: () => "copy" }),
     location: { origin: "http://localhost" },
@@ -35,6 +34,8 @@ test.each([
   ["GET", "http://localhost/api/example"],
   ["GET", "http://localhost/health"],
   ["GET", "http://localhost/ready"],
+  ["GET", "http://localhost/private"],
+  ["GET", "http://localhost/icons/unknown.svg"],
 ])("does not intercept %s %s", (method, url) => {
   const scope = createScope();
   const event = createEvent(method, url);
@@ -46,13 +47,25 @@ test.each([
 
 test("serves a cached app asset", async () => {
   const scope = createScope();
-  scope.caches.match.mockResolvedValue("cached page");
+  scope.caches.cache.match.mockResolvedValue("cached page");
   const event = createEvent("GET", "http://localhost/");
 
   registerHandler(scope)(event);
 
   await expect(event.respondWith.mock.calls[0][0]).resolves.toBe("cached page");
   expect(scope.fetch).not.toHaveBeenCalled();
+});
+
+test("returns HTTP 503 when a known asset is unavailable offline", async () => {
+  const scope = createScope();
+  scope.fetch.mockRejectedValue(new TypeError("network unavailable"));
+  const event = createEvent("GET", "http://localhost/styles.css");
+
+  registerHandler(scope)(event);
+
+  const response = await event.respondWith.mock.calls[0][0];
+  expect(response).toBeInstanceOf(Response);
+  expect(response.status).toBe(503);
 });
 
 test("stores an uncached screenshot before returning its response", async () => {
@@ -74,7 +87,7 @@ test("stores an uncached screenshot before returning its response", async () => 
   const response = { ok: true, clone: () => "copy" };
   scope.caches.open.mockResolvedValue(cache);
   scope.fetch.mockResolvedValue(response);
-  const event = createEvent("GET", "http://localhost/screenshots/preview.png");
+  const event = createEvent("GET", "http://localhost/screenshots/web-template-desktop.png");
 
   registerHandler(scope)(event);
 
@@ -99,7 +112,7 @@ test("returns an online screenshot when caching fails", async () => {
     put: jest.fn().mockRejectedValue(new Error("cache failed")),
   });
   scope.fetch.mockResolvedValue(response);
-  const event = createEvent("GET", "http://localhost/screenshots/preview.png");
+  const event = createEvent("GET", "http://localhost/screenshots/web-template-desktop.png");
 
   registerHandler(scope)(event);
 
@@ -114,5 +127,5 @@ test("fetches a failed response without caching it", async () => {
   registerHandler(scope)(event);
 
   await expect(event.respondWith.mock.calls[0][0]).resolves.toEqual({ ok: false });
-  expect(scope.caches.open).not.toHaveBeenCalled();
+  expect(scope.caches.cache.put).not.toHaveBeenCalled();
 });

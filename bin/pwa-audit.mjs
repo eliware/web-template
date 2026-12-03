@@ -73,10 +73,12 @@ try {
   record("Offline worker controls the app", controlled);
   await page.setOfflineMode(true);
   const offlineResponse = await page.reload({ waitUntil: "domcontentloaded" });
-  record(
-    "App shell loads offline",
-    offlineResponse?.ok() === true && (await page.title()).length > 0,
-  );
+  const appShellLoadedOffline = await page.evaluate(() => {
+    const heading = document.querySelector("#hero-title")?.textContent ?? "";
+    const starterTitle = document.querySelector("#starter-title")?.textContent ?? "";
+    return heading.includes("A strong foundation.") && starterTitle === "Everything in its place.";
+  });
+  record("App shell loads offline", offlineResponse?.ok() === true && appShellLoadedOffline);
 } catch (error) {
   record("PWA audit run", false, error.message);
 } finally {

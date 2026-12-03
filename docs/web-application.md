@@ -34,12 +34,13 @@ Open `http://localhost:1020/` to view the app. The server listens on port `1020`
 The server reads optional values from the process environment and the `.env` file.
 Copy `.env.example` to `.env`, then uncomment or edit its values.
 
-| Name        | Required | Default | Accepted values                                 |
-| ----------- | -------- | ------- | ----------------------------------------------- |
-| `PORT`      | No       | `1020`  | An integer from `1` through `65535`.            |
-| `LOG_LEVEL` | No       | `info`  | A level supported by the Eliware Common logger. |
+| Name        | Required | Default | Accepted values                                                  |
+| ----------- | -------- | ------- | ---------------------------------------------------------------- |
+| `PORT`      | No       | `1020`  | An integer from `1` through `65535`.                             |
+| `LOG_LEVEL` | No       | `info`  | `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. |
 
 The server rejects an invalid `PORT` value before it opens a connection.
+The server rejects an unsupported `LOG_LEVEL` value before it opens a connection.
 The `LOG_LEVEL` value sets the minimum level for application log messages.
 The readiness route returns HTTP 503 until the server starts listening.
 
@@ -50,27 +51,27 @@ They do not change the runtime server configuration.
 
 The server serves the app page, built browser files, public assets, API example, and status routes.
 
-| Method | Path                                    | Result                                          |
-| ------ | --------------------------------------- | ----------------------------------------------- |
-| `GET`  | `/`                                     | Serves `public/index.html`.                     |
-| `GET`  | `/client.js`                            | Serves `dist/client.js`.                        |
-| `GET`  | `/styles.css`                           | Serves `public/styles.css`.                     |
-| `GET`  | `/service-worker.js`                    | Serves `dist/service-worker.js`.                |
-| `GET`  | `/manifest.webmanifest`                 | Serves app install metadata.                    |
-| `GET`  | `/icons/template.svg`                   | Serves the general app icon.                    |
-| `GET`  | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.              |
-| `GET`  | `/icons/template-192.png`               | Serves the 192 by 192 pixel icon.               |
-| `GET`  | `/icons/template-512.png`               | Serves the 512 by 512 pixel icon.               |
-| `GET`  | `/icons/template-maskable-512.png`      | Serves the 512 by 512 pixel maskable icon.      |
-| `GET`  | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                     |
-| `GET`  | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                      |
-| `GET`  | `/health`                               | Returns `{"status":"ok"}`.                      |
-| `GET`  | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200. |
-| `POST` | `/api/examples/:exampleId`              | Validates and returns an API example.           |
+| Method | Path                                    | Result                                                   |
+| ------ | --------------------------------------- | -------------------------------------------------------- |
+| `GET`  | `/`                                     | Serves `public/index.html`.                              |
+| `GET`  | `/client.js`                            | Serves `dist/client.js`.                                 |
+| `GET`  | `/styles.css`                           | Serves `public/styles.css`.                              |
+| `GET`  | `/service-worker.js`                    | Serves `dist/service-worker.js`.                         |
+| `GET`  | `/manifest.webmanifest`                 | Serves app install metadata.                             |
+| `GET`  | `/icons/template.svg`                   | Serves the general app icon.                             |
+| `GET`  | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.                       |
+| `GET`  | `/icons/template-192.png`               | Serves the 192 by 192 pixel icon.                        |
+| `GET`  | `/icons/template-512.png`               | Serves the 512 by 512 pixel icon.                        |
+| `GET`  | `/icons/template-maskable-512.png`      | Serves the 512 by 512 pixel maskable icon.               |
+| `GET`  | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                              |
+| `GET`  | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                               |
+| `GET`  | `/health`                               | Returns HTTP 503 during startup, then `{"status":"ok"}`. |
+| `GET`  | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200.          |
+| `POST` | `/api/examples/:exampleId`              | Validates and returns an API example.                    |
 
 Unsupported methods on page and asset routes return HTTP 405.
 Unknown paths return HTTP 404.
-`/health` confirms that the server responds. `/ready` returns HTTP 503 until startup completes.
+`/health` returns HTTP 503 during startup, then confirms that the server responds. `/ready` returns HTTP 503 until startup completes.
 
 The API example accepts a lowercase letter, digit, or hyphen in `exampleId`.
 The ID must contain between 1 and 40 characters.
@@ -106,6 +107,9 @@ The manifest describes the app name, start path, window mode, colors, icons, and
 The browser worker saves the app shell after a visit that loads the app.
 It also saves valid preview image responses.
 The worker does not cache API, health, or readiness routes.
+
+The worker intercepts only app-shell paths and the two listed preview images.
+It returns HTTP 503 when the network fails and no cached response exists.
 The worker removes only obsolete caches that use its `web-template-shell-` prefix.
 
 The app shell contains `/`, `/client.js`, `/styles.css`, `/manifest.webmanifest`, and `/icons/template.svg`.
@@ -173,7 +177,7 @@ The workflow builds the `linux/amd64` architecture.
 Pull a published version by its immutable version tag:
 
 ```sh
-docker pull ghcr.io/eliware/web-template:v15.1.0
+docker pull ghcr.io/eliware/web-template:v16.0.0
 ```
 
 Use the version that you approved and published.

@@ -59,7 +59,7 @@ Keep credentials, private data, and runtime state out of Git. Store secret value
 
 ## Configuration
 
-Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to control application log output. It defaults to `info`.
+Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to control application log output. It defaults to `info` and accepts `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. Startup rejects an invalid `PORT` value before it opens a connection. Startup rejects other `LOG_LEVEL` values.
 
 ## Operations
 
@@ -67,27 +67,27 @@ Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose u
 
 ## Routes
 
-| Method        | Path                                    | Result                                          |
-| ------------- | --------------------------------------- | ----------------------------------------------- |
-| `GET`         | `/`                                     | Serves the app page.                            |
-| `GET`         | `/client.js`                            | Serves the browser bundle.                      |
-| `GET`         | `/styles.css`                           | Serves the page styles.                         |
-| `GET`         | `/manifest.webmanifest`                 | Serves app install metadata.                    |
-| `GET`         | `/service-worker.js`                    | Serves the offline worker.                      |
-| `GET`         | `/icons/template.svg`                   | Serves the general app icon.                    |
-| `GET`         | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.              |
-| `GET`         | `/icons/template-192.png`               | Serves the 192 pixel app icon.                  |
-| `GET`         | `/icons/template-512.png`               | Serves the 512 pixel app icon.                  |
-| `GET`         | `/icons/template-maskable-512.png`      | Serves the maskable app icon.                   |
-| `GET`         | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                     |
-| `GET`         | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                      |
-| `GET`         | `/health`                               | Returns `{"status":"ok"}`.                      |
-| `GET`         | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200. |
-| `POST`        | `/api/examples/:exampleId`              | Validates an API example request.               |
-| Other methods | Listed page and asset paths             | Return HTTP 405.                                |
-| `GET`         | Other paths                             | Returns HTTP 404.                               |
+| Method        | Path                                    | Result                                                   |
+| ------------- | --------------------------------------- | -------------------------------------------------------- |
+| `GET`         | `/`                                     | Serves the app page.                                     |
+| `GET`         | `/client.js`                            | Serves the browser bundle.                               |
+| `GET`         | `/styles.css`                           | Serves the page styles.                                  |
+| `GET`         | `/manifest.webmanifest`                 | Serves app install metadata.                             |
+| `GET`         | `/service-worker.js`                    | Serves the offline worker.                               |
+| `GET`         | `/icons/template.svg`                   | Serves the general app icon.                             |
+| `GET`         | `/icons/template-maskable.svg`          | Serves the scalable maskable icon.                       |
+| `GET`         | `/icons/template-192.png`               | Serves the 192 pixel app icon.                           |
+| `GET`         | `/icons/template-512.png`               | Serves the 512 pixel app icon.                           |
+| `GET`         | `/icons/template-maskable-512.png`      | Serves the maskable app icon.                            |
+| `GET`         | `/screenshots/web-template-desktop.png` | Serves the desktop preview.                              |
+| `GET`         | `/screenshots/web-template-mobile.png`  | Serves the mobile preview.                               |
+| `GET`         | `/health`                               | Returns HTTP 503 during startup, then `{"status":"ok"}`. |
+| `GET`         | `/ready`                                | Returns HTTP 503 during startup, then HTTP 200.          |
+| `POST`        | `/api/examples/:exampleId`              | Validates an API example request.                        |
+| Other methods | Listed page and asset paths             | Return HTTP 405.                                         |
+| `GET`         | Other paths                             | Returns HTTP 404.                                        |
 
-`/health` confirms that the server responds. Use `/ready` to confirm that startup has completed.
+`/health` returns HTTP 503 during startup, then confirms that the server responds. Use `/ready` to confirm that startup has completed.
 
 ## Assets
 

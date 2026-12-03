@@ -1,5 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import startWebApplication from "../../src/backend/main.mjs";
+import validateApplicationConfig from "../../src/backend/config/validation.mjs";
 
 function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
   const server = {
@@ -9,6 +10,7 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
   const log = { info: jest.fn() };
   const signals = {};
   const shutdown = jest.fn();
+  const removeSignalHandlers = jest.fn();
   let readiness;
   let initialReadiness;
   return {
@@ -16,6 +18,7 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
     log,
     signals,
     shutdown,
+    removeSignalHandlers,
     get readiness() {
       return readiness;
     },
@@ -24,10 +27,15 @@ function dependencies(configuration = { tcpEndpoint: 1020, logLevel: "info" }) {
     },
     values: {
       loadConfig: jest.fn(() => configuration),
+      validateConfig: jest.fn((configuration) => validateApplicationConfig(configuration)),
       createLogger: jest.fn(() => log),
       registerHandlers: jest.fn(),
-      registerSignals: jest.fn((value) => Object.assign(signals, value)),
+      registerSignals: jest.fn((value) => {
+        Object.assign(signals, value);
+        return { removeHandlers: removeSignalHandlers };
+      }),
       createServer: jest.fn(() => server),
+      validateAssetRoots: jest.fn(),
       registerWebRoutes: jest.fn(),
       registerNotFoundHandler: jest.fn(),
       registerApiExampleRoutes: jest.fn(),
@@ -48,8 +56,13 @@ test.each([
   const deps = dependencies({ tcpEndpoint, logLevel: "info" });
   await expect(startWebApplication(deps.values)).resolves.toBe(deps.server);
   expect(deps.values.loadConfig).toHaveBeenCalledTimes(1);
+  expect(deps.values.validateConfig).toHaveBeenCalledWith({ tcpEndpoint, logLevel: "info" });
   expect(deps.values.createServer).toHaveBeenCalledTimes(1);
   expect(deps.values.createServer.mock.calls[0]).toEqual([]);
+  expect(deps.values.validateAssetRoots).toHaveBeenCalledWith({
+    publicRoot: "/app/public",
+    buildRoot: "/app/dist",
+  });
   expect(deps.values.registerWebRoutes).toHaveBeenCalledWith(deps.server, {
     publicRoot: "/app/public",
     buildRoot: "/app/dist",
@@ -57,6 +70,12 @@ test.each([
   expect(deps.values.registerNotFoundHandler).toHaveBeenCalledWith(deps.server);
   expect(deps.values.registerApiExampleRoutes).toHaveBeenCalledWith(deps.server);
   expect(deps.values.registerStatusRoutes).toHaveBeenCalledWith(deps.server, deps.readiness);
+  expect(deps.values.registerNotFoundHandler.mock.invocationCallOrder[0]).toBeGreaterThan(
+    deps.values.registerApiExampleRoutes.mock.invocationCallOrder[0],
+  );
+  expect(deps.values.registerNotFoundHandler.mock.invocationCallOrder[0]).toBeGreaterThan(
+    deps.values.registerStatusRoutes.mock.invocationCallOrder[0],
+  );
   expect(deps.initialReadiness).toBe(false);
   expect(deps.values.createShutdownHook).toHaveBeenCalledWith({
     server: deps.server,
@@ -72,4 +91,43 @@ test("uses the configured log level", async () => {
   const deps = dependencies({ tcpEndpoint: 8081, logLevel: "debug" });
   await startWebApplication(deps.values);
   expect(deps.values.createLogger).toHaveBeenCalledWith({ level: "debug" });
+});
+
+test("rejects invalid configuration before creating the server", async () => {
+  const deps = dependencies({ tcpEndpoint: 65536, logLevel: "info" });
+
+  await expect(startWebApplication(deps.values)).rejects.toThrow(
+    "tcpEndpoint must be an integer from 1 through 65535",
+  );
+
+  expect(deps.values.validateAssetRoots).not.toHaveBeenCalled();
+  expect(deps.values.createServer).not.toHaveBeenCalled();
+});
+
+test("closes the server and removes signal handlers when startup fails", async () => {
+  const startupError = new Error("listen failed");
+  const deps = dependencies();
+  deps.server.listen.mockRejectedValue(startupError);
+
+  await expect(startWebApplication(deps.values)).rejects.toBe(startupError);
+
+  expect(deps.shutdown).toHaveBeenCalledTimes(1);
+  expect(deps.removeSignalHandlers).toHaveBeenCalledTimes(1);
+  expect(deps.readiness.ready).toBe(false);
+});
+
+test("retains the startup error when shutdown also fails", async () => {
+  const startupError = new Error("listen failed");
+  const cleanupError = new Error("close failed");
+  const deps = dependencies();
+  deps.server.listen.mockRejectedValue(startupError);
+  deps.shutdown.mockRejectedValue(cleanupError);
+
+  await expect(startWebApplication(deps.values)).rejects.toMatchObject({
+    name: "AggregateError",
+    errors: [startupError, cleanupError],
+    cause: startupError,
+  });
+
+  expect(deps.removeSignalHandlers).toHaveBeenCalledTimes(1);
 });
