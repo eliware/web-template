@@ -1,9 +1,8 @@
 import { expect, test } from "@jest/globals";
-import routes from "../../../src/backend/asset/routes.mjs";
+import routes from "../../../src/backend/asset/browser-asset-routes.mjs";
 
-test("defines the page and asset route metadata", () => {
+test("defines browser asset route metadata", () => {
   expect(routes).toEqual({
-    "/": { root: "public", file: "index.html", contentType: "text/html" },
     "/client.js": { root: "build", file: "client.js", contentType: "text/javascript" },
     "/styles.css": { root: "public", file: "styles.css", contentType: "text/css" },
     "/manifest.webmanifest": {

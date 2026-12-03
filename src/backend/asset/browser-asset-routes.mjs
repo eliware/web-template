@@ -1,5 +1,4 @@
 const routes = {
-  "/": { root: "public", file: "index.html", contentType: "text/html" },
   "/client.js": { root: "build", file: "client.js", contentType: "text/javascript" },
   "/styles.css": { root: "public", file: "styles.css", contentType: "text/css" },
   "/manifest.webmanifest": {

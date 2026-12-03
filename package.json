@@ -31,7 +31,7 @@
     "@eliware/common": "^16.0.0",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.8",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.7.0",
     "puppeteer": "^26.0.0"
   },
   "devDependencies": {

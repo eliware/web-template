@@ -9,6 +9,14 @@ test("resolves a path from the route table", () => {
   });
 });
 
+test("resolves the application page route", () => {
+  expect(resolveRoute("/")).toEqual({
+    root: "public",
+    file: "index.html",
+    contentType: "text/html",
+  });
+});
+
 test("returns no route for an unknown path", () => {
   expect(resolveRoute("/private")).toBeNull();
 });

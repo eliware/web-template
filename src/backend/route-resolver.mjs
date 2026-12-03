@@ -1,5 +1,6 @@
-import routes from "./asset/routes.mjs";
+import browserAssetRoutes from "./asset/browser-asset-routes.mjs";
+import pageRoutes from "./asset/page-routes.mjs";
 
 export default function resolveRoute(path) {
-  return routes[path] ?? null;
+  return pageRoutes[path] ?? browserAssetRoutes[path] ?? null;
 }
