@@ -2,7 +2,7 @@
 import puppeteer from "puppeteer";
 import writePwaAuditReport from "../src/backend/pwa-audit/report.mjs";
 
-const baseUrl = new URL("/", process.env.WEB_URL ?? "http://127.0.0.1:1020/");
+const baseUrl = new URL("/", process.env.WEB_URL ?? "http://127.0.0.1:3000/");
 const checks = [];
 const browser = await puppeteer.launch({ headless: true });
 

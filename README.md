@@ -15,7 +15,6 @@ A Node.js web application template with explicit assets, routes, build, and depl
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Routes](#routes)
 - [Assets](#assets)
 - [Development server](#development-server)
@@ -59,11 +58,7 @@ Keep credentials, private data, and runtime state out of Git. Store secret value
 
 ## Configuration
 
-Set `PORT` to set the server port. It defaults to `1020` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to control application log output. It defaults to `info` and accepts `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. Startup rejects an invalid `PORT` value before it opens a connection. Startup rejects other `LOG_LEVEL` values.
-
-## Operations
-
-Run `npm run build`, then run `node bin/web-template.mjs`. Run `docker compose up --build -d` to build and start the container on port `1020`. Run `docker compose down` to stop it.
+Set `PORT` to set the server port. It defaults to `3000` and accepts integers from `1` through `65535`. Set `LOG_LEVEL` to control application log output. It defaults to `info` and accepts `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. Startup rejects an invalid `PORT` value before it opens a connection. Startup rejects other `LOG_LEVEL` values.
 
 ## Routes
 

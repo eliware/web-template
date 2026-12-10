@@ -1,7 +1,7 @@
-version: "16.0"
+version: "17.0"
 description: Guidance for the Eliware web application template.
 directives:
-  - id: E-1020.0
+  - id: E-3000.0
     dos:
       - Provide a Node.js web application template with public assets and documented routes.
       - Provide a tested browser build, focused tests, and a GHCR image baseline.

@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 
-const resolveScreenshotUrl = jest.fn(() => "http://127.0.0.1:1020/");
+const resolveScreenshotUrl = jest.fn(() => "http://127.0.0.1:3000/");
 const resolveScreenshotPath = jest.fn(() => "artifacts/home.png");
 jest.unstable_mockModule("../../../src/backend/screenshot/url.mjs", () => ({
   default: resolveScreenshotUrl,
@@ -13,7 +13,7 @@ const resolveScreenshotOptions = (await import("../../../src/backend/screenshot/
 
 test("combines the resolved screenshot URL and output path", () => {
   expect(resolveScreenshotOptions()).toEqual({
-    url: "http://127.0.0.1:1020/",
+    url: "http://127.0.0.1:3000/",
     output: "artifacts/home.png",
   });
   expect(resolveScreenshotUrl).toHaveBeenCalledWith(undefined);

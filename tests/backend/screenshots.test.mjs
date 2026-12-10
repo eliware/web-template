@@ -17,7 +17,7 @@ beforeEach(() => {
 
 test("coordinates the resolved URL and output preparation with browser capture", async () => {
   const input = {
-    url: "http://localhost:1020/",
+    url: "http://localhost:3000/",
     output: "artifacts/home.png",
   };
   const options = { url: input.url, output: input.output };

@@ -27,7 +27,7 @@ npm run build
 node bin/web-template.mjs
 ```
 
-Open `http://localhost:1020/` to view the app. The server listens on port `1020` by default.
+Open `http://localhost:3000/` to view the app. The server listens on port `3000` by default.
 
 ## Configuration
 
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env`, then uncomment or edit its values.
 
 | Name        | Required | Default | Accepted values                                                  |
 | ----------- | -------- | ------- | ---------------------------------------------------------------- |
-| `PORT`      | No       | `1020`  | An integer from `1` through `65535`.                             |
+| `PORT`      | No       | `3000`  | An integer from `1` through `65535`.                             |
 | `LOG_LEVEL` | No       | `info`  | `error`, `warn`, `info`, `http`, `verbose`, `debug`, or `silly`. |
 
 The server rejects an invalid `PORT` value before it opens a connection.
@@ -85,7 +85,7 @@ The route does not save data.
 Send a valid request with curl:
 
 ```sh
-curl -X POST 'http://localhost:1020/api/examples/example-123?source=template' \
+curl -X POST 'http://localhost:3000/api/examples/example-123?source=template' \
   -H 'content-type: application/json' \
   -d '{"name":"Example item","description":"A sample API contract."}'
 ```
@@ -156,8 +156,8 @@ Build and start the container with Docker Compose:
 docker compose up --build -d
 ```
 
-Open `http://localhost:1020/` to view the app.
-Compose publishes port `1020` on `0.0.0.0`, so the container listens on all host network interfaces.
+Open `http://localhost:3000/` to view the app.
+Compose publishes port `3000` on `0.0.0.0`, so the container listens on all host network interfaces.
 Use your host firewall and network rules to limit access when required.
 Compose checks both `/health` and `/ready` every 30 seconds.
 Stop the container with `docker compose down`.
@@ -177,7 +177,7 @@ The workflow builds the `linux/amd64` architecture.
 Pull a published version by its immutable version tag:
 
 ```sh
-docker pull ghcr.io/eliware/web-template:v16.0.0
+docker pull ghcr.io/eliware/web-template:v17.0.0
 ```
 
 Use the version that you approved and published.

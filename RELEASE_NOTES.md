@@ -1,29 +1,14 @@
 # Release Notes
 
-## 16.0.0 — 2026-12-02
+## 17.0.0 — 2026-12-10
 
 ### Changed
 
-- Set the package and specification versions to 16.0.0.
-- Update Eliware Test and Eliware Common to 16.0.0. Upgrade dotenv, Fastify, Puppeteer, webpack, and transitive dependencies.
-- Use the Eliware CentOS 10 Node.js image for build and runtime containers.
-- Align native ESM exports and aggregate validation with Eliware Test 16 conventions.
-- Allow only `.env.example` files at any directory depth.
-- Refactor backend route handling, API validation, asset serving, and application wiring into focused modules.
-- Update the README and web application guide for configuration, routes, browser checks, containers, and image publication.
-
-### Fixed
-
-- Reject invalid ports, unsupported log levels, and unavailable asset roots before server startup.
-- Reject asset paths that resolve outside their configured roots.
-- Return HTTP 405 for unsupported methods on known routes and HTTP 404 for unknown paths.
-- Report application readiness only after the server starts listening.
-- Limit offline caching to the app shell and selected preview images. Return HTTP 503 when an uncached asset is unavailable offline.
-- Wait for screenshot cache writes while preserving online responses when caching fails.
-- Support browsers without the offline worker and report offline audit results accurately.
-- Check expected app content during offline audits.
-- Make shutdown cleanup repeatable and remove signal handlers after startup failures.
-- Enforce API example response limits for descriptions and source values.
+- Set the package and specification versions to 17.0.0.
+- Update Eliware Test and Eliware Common to 17.0.0 and refresh the latest Lighthouse, Puppeteer, and webpack dependencies.
+- Use Eliware repository ID E-3000 and TCP endpoint 3000 for the default server configuration.
+- Refactor and validate backend routes, assets, API handling, application wiring, readiness, screenshots, and shutdown behavior.
+- Align project documentation, package metadata, and container configuration with the 17.0.0 release conventions.
 
 ## 15.1.0 — 2026-10-31
 
@@ -51,7 +36,7 @@
 
 - Set the package version to 15.0.1 and update Eliware Common and Eliware Test to 15.0.1.
 - Organize server, browser, and shared code under `src/backend/`, `src/frontend/`, and `src/shared/`.
-- Build the browser bundle with webpack in `dist/` and use TCP endpoint 1020 by default.
+- Build the browser bundle with webpack in `dist/` and use TCP endpoint 3000 by default.
 - Align workflows, repository guidance, and user documentation with Eliware Test v15 conventions.
 - Document GHCR version tags and keep image publication separate from deployment.
 - Run environment loading before reading runtime settings from `process.env`.

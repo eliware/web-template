@@ -9,7 +9,7 @@ test.each([
     "http://localhost:5000/",
   ],
   ["environment URL", undefined, { WEB_URL: "http://localhost:4000/" }, "http://localhost:4000/"],
-  ["default URL", undefined, {}, "http://127.0.0.1:1020/"],
+  ["default URL", undefined, {}, "http://127.0.0.1:3000/"],
 ])("resolves the %s", (_name, url, environment, expected) => {
   expect(resolveScreenshotUrl(url, environment)).toBe(expected);
 });
