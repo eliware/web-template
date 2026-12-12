@@ -158,6 +158,7 @@ docker compose up --build -d
 
 Open `http://localhost:3000/` to view the app.
 Compose publishes port `3000` on `0.0.0.0`, so the container listens on all host network interfaces.
+The Docker image exposes container port `3000`.
 Use your host firewall and network rules to limit access when required.
 Compose checks both `/health` and `/ready` every 30 seconds.
 Stop the container with `docker compose down`.

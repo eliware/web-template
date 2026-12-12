@@ -5,11 +5,9 @@
 ### Changed
 
 - Set the package and specification versions to 19.0.0.
-- Update Eliware Test and Eliware Common to 19.0.0, and refresh declared and transitive dependencies.
 - Update the package description and keywords to match the approved template metadata.
-- Use the CentOS 10 Node.js image and set the default server port to 3000 for Eliware ID E-3000.
-- Split backend route handling, asset serving, API validation, runtime wiring, and screenshot capture into focused modules.
-- Align the README and web application guide with the current routes, configuration, browser checks, and image publication process.
+- Use the CentOS 10 Node.js image and align the sample and exposed container port with the 3000 default for Eliware ID E-3000.
+- Update the web application guide with current routes, configuration, browser checks, and image publication guidance.
 
 ### Fixed
 
@@ -18,10 +16,10 @@
 - Return HTTP 405 for unsupported methods on known routes and HTTP 404 for unknown paths.
 - Keep readiness unavailable until the server starts listening.
 - Return HTTP 503 for uncached assets when the network is unavailable.
-- Wait for screenshot cache writes while preserving online responses when caching fails.
+- Preserve online responses when screenshot cache writes fail.
 - Support browsers without worker registration and check expected app content during offline audits.
-- Make shutdown cleanup repeatable and remove signal handlers after startup failures.
-- Enforce API response limits for descriptions and source values.
+- Retry shutdown cleanup after startup failures and remove installed signal handlers.
+- Enforce limits on API descriptions and source query values.
 
 ## 15.1.0 — 2026-10-31
 
