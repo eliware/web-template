@@ -2,7 +2,7 @@
 
 ## @eliware/web-template [![License](https://img.shields.io/github/license/eliware/web-template)](https://github.com/eliware/web-template/blob/main/LICENSE) [![CI](https://github.com/eliware/web-template/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/web-template/actions/workflows/ci.yaml)
 
-A Node.js web application template with explicit assets, routes, build, and deployment boundaries.
+Provides a Node.js web-application template with example routes, browser assets, build steps, and deployment guidance.
 
 ## Table of Contents
 
@@ -27,6 +27,8 @@ A Node.js web application template with explicit assets, routes, build, and depl
 ## Features
 
 Start with a Fastify server, a browser app shell, a validated API example, and Docker support. Read the [web application guide](docs/README.md) for setup and operation details.
+
+The package keywords are `docker`, `http-server`, `nodejs`, `pwa`, `routes`, `web-application`, and `web-template`.
 
 ## Requirements
 

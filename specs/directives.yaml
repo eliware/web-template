@@ -1,4 +1,4 @@
-version: "17.0"
+version: "19.0"
 description: Guidance for the Eliware web application template.
 directives:
   - id: E-3000.0

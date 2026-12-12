@@ -1,14 +1,16 @@
 {
   "name": "@eliware/web-template",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A Node.js web application template with explicit assets, routes, build, and deployment boundaries.",
+  "description": "Provides a Node.js web-application template with example routes, browser assets, build steps, and deployment guidance.",
   "keywords": [
-    "web-template",
-    "web",
+    "docker",
+    "http-server",
     "nodejs",
-    "starter",
-    "template"
+    "pwa",
+    "routes",
+    "web-application",
+    "web-template"
   ],
   "private": true,
   "main": "./bin/web-template.mjs",
@@ -28,14 +30,14 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0",
+    "@eliware/common": "^19.0.0",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.8",
+    "fastify": "^5.12.9",
     "lighthouse": "^13.8.0",
     "puppeteer": "^26.1.0"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0",
+    "@eliware/test": "^19.0.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3"
   },
