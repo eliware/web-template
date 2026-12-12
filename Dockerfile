@@ -18,5 +18,5 @@ COPY --chown=node:node src ./src
 COPY --chown=node:node public ./public
 COPY --from=build --chown=node:node /app/dist ./dist
 USER node
-EXPOSE 1020
+EXPOSE 3000
 CMD ["node", "bin/web-template.mjs"]
