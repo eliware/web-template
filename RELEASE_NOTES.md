@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-17
+
+### Changed
+
+- Update Eliware Test to 20.1.0.
+- Scope the glob and minimatch overrides to Eliware Test.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed

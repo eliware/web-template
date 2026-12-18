@@ -1,6 +1,6 @@
 {
   "name": "@eliware/web-template",
-  "version": "19.0.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Provides a Node.js web-application template with example routes, browser assets, build steps, and deployment guidance.",
   "keywords": [
@@ -37,7 +37,7 @@
     "puppeteer": "^26.1.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0",
+    "@eliware/test": "20.1.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3"
   },
@@ -95,5 +95,11 @@
       "web",
       "ghcr-published"
     ]
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }
