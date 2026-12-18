@@ -9,7 +9,7 @@ afterEach(async () => {
   server = undefined;
 });
 
-test("returns not ready from `/ready` until the application starts listening", async () => {
+test("reports health when the application starts listening", async () => {
   server = Fastify({ logger: false });
   const readiness = { ready: false };
   registerStatusRoutes(server, readiness);
@@ -24,7 +24,7 @@ test("returns not ready from `/ready` until the application starts listening", a
   expect(started.json()).toEqual({ status: "ok" });
 });
 
-test("returns not ready until the application starts listening", async () => {
+test("reports readiness when the application starts listening", async () => {
   server = Fastify({ logger: false });
   const readiness = { ready: false };
   registerStatusRoutes(server, readiness);

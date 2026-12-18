@@ -1,17 +1,7 @@
-const routes = [
-  "/",
-  "/client.js",
-  "/styles.css",
-  "/manifest.webmanifest",
-  "/service-worker.js",
-  "/icons/template.svg",
-  "/icons/template-maskable.svg",
-  "/icons/template-192.png",
-  "/icons/template-512.png",
-  "/icons/template-maskable-512.png",
-  "/screenshots/web-template-desktop.png",
-  "/screenshots/web-template-mobile.png",
-];
+import browserAssetRoutes from "./browser-asset-routes.mjs";
+import pageRoutes from "./page-routes.mjs";
+
+const routes = [...Object.keys(pageRoutes), ...Object.keys(browserAssetRoutes)];
 
 export default function registerAssetRoutes(server, handler) {
   for (const route of routes) server.all(route, handler);

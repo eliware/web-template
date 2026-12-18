@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import registerAssetRoutes from "../../../src/backend/asset/routes.mjs";
 
-test("registers each browser asset path with the supplied handler", () => {
+test("registers each page and browser asset path with the supplied handler", () => {
   const server = { all: jest.fn() };
   const handler = jest.fn();
 
