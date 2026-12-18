@@ -105,6 +105,8 @@ The server returns this JSON response:
 
 The manifest describes the app name, start path, window mode, colors, icons, and preview images.
 The browser worker saves the app shell after a visit that loads the app.
+The worker requests current shell files from the network and saves responses with a success status.
+If the network fails, the worker uses the saved response when available.
 It also saves valid preview image responses.
 The worker does not cache API, health, or readiness routes.
 
@@ -178,7 +180,7 @@ The workflow builds the `linux/amd64` architecture.
 Pull a published version by its immutable version tag:
 
 ```sh
-docker pull ghcr.io/eliware/web-template:v17.0.0
+docker pull ghcr.io/eliware/web-template:v19.0.0
 ```
 
 Use the version that you approved and published.

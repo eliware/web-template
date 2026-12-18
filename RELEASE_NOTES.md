@@ -1,11 +1,16 @@
 # Release Notes
 
-## 20.1.0 — 2026-12-17
+## 20.1.0 — 2026-12-18
 
 ### Changed
 
 - Update Eliware Test to 20.1.0.
 - Scope the glob and minimatch overrides to Eliware Test.
+
+### Fixed
+
+- Refresh app shell files when the network responds. Use cached copies when the network fails.
+- Use route definitions for asset registration to keep the paths aligned.
 
 ## 19.0.0 — 2026-12-12
 
