@@ -1,4 +1,4 @@
-import cacheScreenshotResponse from "./screenshot-cache.mjs";
+import cacheResponse from "./response-cache.mjs";
 
 const cacheablePaths = new Set([
   "/",
@@ -17,6 +17,22 @@ export default function registerOfflineFetchHandler(scope, cacheName) {
     if (event.request.method !== "GET" || requestUrl.origin !== scope.location.origin) return;
     if (!cacheablePaths.has(requestUrl.pathname)) return;
 
+    if (!requestUrl.pathname.startsWith("/screenshots/")) {
+      event.respondWith(
+        scope.fetch(event.request).then(
+          (response) =>
+            response.ok ? cacheResponse(scope, event.request, response, cacheName) : response,
+          () =>
+            scope.caches
+              .open(cacheName)
+              .then((cache) => cache.match(event.request))
+              .then((cached) => cached ?? new Response(null, { status: 503 }))
+              .catch(() => new Response(null, { status: 503 })),
+        ),
+      );
+      return;
+    }
+
     event.respondWith(
       scope.caches
         .open(cacheName)
@@ -25,8 +41,8 @@ export default function registerOfflineFetchHandler(scope, cacheName) {
         .then((cached) => {
           if (cached) return cached;
           return scope.fetch(event.request).then((response) => {
-            if (response.ok && requestUrl.pathname.startsWith("/screenshots/")) {
-              return cacheScreenshotResponse(scope, event.request, response, cacheName);
+            if (response.ok) {
+              return cacheResponse(scope, event.request, response, cacheName);
             }
             return response;
           });

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import cacheScreenshotResponse from "../../../src/frontend/service/screenshot-cache.mjs";
+import cacheResponse from "../../../src/frontend/service/response-cache.mjs";
 
 test("stores a response copy and returns the original response", async () => {
   const copy = { body: "copy" };
@@ -8,9 +8,7 @@ test("stores a response copy and returns the original response", async () => {
   const cache = { put: jest.fn().mockResolvedValue(undefined) };
   const scope = { caches: { open: jest.fn().mockResolvedValue(cache) } };
 
-  await expect(cacheScreenshotResponse(scope, request, response, "shell-v1")).resolves.toBe(
-    response,
-  );
+  await expect(cacheResponse(scope, request, response, "shell-v1")).resolves.toBe(response);
 
   expect(response.clone).toHaveBeenCalledTimes(1);
   expect(scope.caches.open).toHaveBeenCalledWith("shell-v1");
@@ -25,5 +23,5 @@ test("returns the online response when the cache write fails", async () => {
     },
   };
 
-  await expect(cacheScreenshotResponse(scope, {}, response, "shell-v1")).resolves.toBe(response);
+  await expect(cacheResponse(scope, {}, response, "shell-v1")).resolves.toBe(response);
 });

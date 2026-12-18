@@ -1,4 +1,4 @@
-export default function cacheScreenshotResponse(scope, request, response, cacheName) {
+export default function cacheResponse(scope, request, response, cacheName) {
   const copy = response.clone();
   return scope.caches
     .open(cacheName)

@@ -45,15 +45,85 @@ test.each([
   expect(event.respondWith).not.toHaveBeenCalled();
 });
 
-test("serves a cached app asset", async () => {
+test("serves a cached app asset when the network is unavailable", async () => {
   const scope = createScope();
+  scope.fetch.mockRejectedValue(new TypeError("network unavailable"));
   scope.caches.cache.match.mockResolvedValue("cached page");
   const event = createEvent("GET", "http://localhost/");
 
   registerHandler(scope)(event);
 
   await expect(event.respondWith.mock.calls[0][0]).resolves.toBe("cached page");
-  expect(scope.fetch).not.toHaveBeenCalled();
+  expect(scope.fetch).toHaveBeenCalledWith(event.request);
+});
+
+test("stores the latest app asset when the network responds", async () => {
+  const scope = createScope();
+  const response = { ok: true, clone: () => "copy" };
+  scope.fetch.mockResolvedValue(response);
+  const event = createEvent("GET", "http://localhost/");
+
+  registerHandler(scope)(event);
+
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe(response);
+  expect(scope.caches.cache.put).toHaveBeenCalledWith(event.request, "copy");
+});
+
+test("returns an unsuccessful network response without caching it", async () => {
+  const scope = createScope();
+  const response = { ok: false };
+  scope.fetch.mockResolvedValue(response);
+  const event = createEvent("GET", "http://localhost/");
+
+  registerHandler(scope)(event);
+
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe(response);
+  expect(scope.caches.cache.put).not.toHaveBeenCalled();
+});
+
+test("returns HTTP 503 when the offline cache cannot open", async () => {
+  const scope = createScope();
+  scope.fetch.mockRejectedValue(new TypeError("network unavailable"));
+  scope.caches.open.mockRejectedValue(new Error("cache unavailable"));
+  const event = createEvent("GET", "http://localhost/");
+
+  registerHandler(scope)(event);
+
+  const response = await event.respondWith.mock.calls[0][0];
+  expect(response.status).toBe(503);
+});
+
+test("returns HTTP 503 when the offline shell has no cached response", async () => {
+  const scope = createScope();
+  scope.fetch.mockRejectedValue(new TypeError("network unavailable"));
+  const event = createEvent("GET", "http://localhost/");
+  registerHandler(scope)(event);
+  expect((await event.respondWith.mock.calls[0][0]).status).toBe(503);
+});
+
+test("serves a cached screenshot", async () => {
+  const scope = createScope();
+  scope.caches.cache.match.mockResolvedValue("cached image");
+  const event = createEvent("GET", "http://localhost/screenshots/web-template-desktop.png");
+  registerHandler(scope)(event);
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe("cached image");
+});
+
+test("returns an unsuccessful screenshot response", async () => {
+  const scope = createScope();
+  scope.fetch.mockResolvedValue({ ok: false });
+  const event = createEvent("GET", "http://localhost/screenshots/web-template-desktop.png");
+  registerHandler(scope)(event);
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toEqual({ ok: false });
+});
+
+test("returns HTTP 503 when a screenshot is unavailable offline", async () => {
+  const scope = createScope();
+  scope.caches.open.mockRejectedValue(new Error("cache unavailable"));
+  scope.fetch.mockRejectedValue(new TypeError("network unavailable"));
+  const event = createEvent("GET", "http://localhost/screenshots/web-template-desktop.png");
+  registerHandler(scope)(event);
+  expect((await event.respondWith.mock.calls[0][0]).status).toBe(503);
 });
 
 test("returns HTTP 503 when a known asset is unavailable offline", async () => {
