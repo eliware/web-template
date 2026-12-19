@@ -1,9 +1,9 @@
+import selectResponseFields from "./fields.mjs";
+
 export default function createApiExampleResponse(request) {
-  const response = {
+  return {
     id: request.params.exampleId,
     name: request.body.name,
+    ...selectResponseFields(request),
   };
-  if (request.body.description !== undefined) response.description = request.body.description;
-  if (request.query.source !== undefined) response.source = request.query.source;
-  return response;
 }
