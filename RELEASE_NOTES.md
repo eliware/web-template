@@ -6,6 +6,10 @@
 
 - Update Eliware Common and Test to 22.0.0.
 
+### Fixed
+
+- Document the local server startup commands in the README.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
