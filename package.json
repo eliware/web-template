@@ -1,6 +1,6 @@
 {
   "name": "@eliware/web-template",
-  "version": "22.0.0",
+  "version": "23.0.0",
   "type": "module",
   "description": "Provides a Node.js web-application template with example routes, browser assets, build steps, and deployment guidance.",
   "keywords": [
@@ -30,14 +30,14 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^22.0.0",
+    "@eliware/common": "^23.0.0",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.10",
     "lighthouse": "^13.9.1",
     "puppeteer": "^26.3.0"
   },
   "devDependencies": {
-    "@eliware/test": "22.0.0",
+    "@eliware/test": "23.0.0",
     "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   },
