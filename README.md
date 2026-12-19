@@ -72,7 +72,9 @@ Store source assets in `public/`. See the [web application guide](docs/web-appli
 
 ## Development server
 
-Install Chrome with `npm run puppeteer` before browser checks. See [browser validation](docs/web-application.md#browser-validation).
+Use `npm run build` to build browser assets. Start the server with `node bin/web-template.mjs`.
+
+Open `http://localhost:3000/` to view the app. See [browser validation](docs/web-application.md#browser-validation) for browser checks.
 
 ## Build
 
