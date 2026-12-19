@@ -70,6 +70,26 @@ test("rejects a file that changes after the handle opens", async () => {
   expect(handle.close).toHaveBeenCalledTimes(1);
 });
 
+test("rejects a file that moves outside the root during the read", async () => {
+  const handle = createFileHandle();
+  const realpath = jest
+    .fn()
+    .mockResolvedValueOnce("C:/assets")
+    .mockResolvedValueOnce("C:/assets/index.html")
+    .mockResolvedValueOnce("C:/assets")
+    .mockResolvedValueOnce("C:/private/index.html");
+
+  await expect(
+    readAsset("C:/assets/index.html", {
+      root: "C:/assets",
+      openFile: jest.fn().mockResolvedValue(handle),
+      realpath,
+      stat: jest.fn().mockResolvedValue({ dev: 1n, ino: 2n }),
+    }),
+  ).rejects.toThrow("asset path must stay within its configured root");
+  expect(handle.close).toHaveBeenCalledTimes(1);
+});
+
 test.each(["ENOENT", "ENOTDIR"])("returns no asset for %s", async (code) => {
   const error = Object.assign(new Error("missing asset"), { code });
 
