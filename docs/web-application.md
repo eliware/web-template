@@ -77,7 +77,7 @@ The API example accepts a lowercase letter, digit, or hyphen in `exampleId`.
 The ID must contain between 1 and 40 characters.
 The JSON body requires `name` with 1 to 80 characters.
 
-The optional `description` field accepts a maximum of 280 characters.
+The optional `description` field accepts a string with 0 to 280 characters.
 The optional `source` query value accepts 1 to 40 characters.
 The route rejects unlisted fields and returns HTTP 400 for invalid input.
 The route does not save data.
@@ -177,7 +177,7 @@ Configure the `ghcr-publish` GitHub environment and the package access policy be
 Set public or private visibility and grant pull access to the intended users.
 The workflow builds the `linux/amd64` architecture.
 
-Pull a published version by its immutable version tag:
+After publication, pull the image by its immutable version tag:
 
 ```sh
 docker pull ghcr.io/eliware/web-template:v21.0.0

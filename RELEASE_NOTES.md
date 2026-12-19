@@ -10,6 +10,7 @@
 ### Fixed
 
 - Report filesystem errors when an asset path points to a directory.
+- Check asset paths and file identity again after reading asset content.
 - Correct the container image version in the web application guide.
 
 ## 20.1.0 — 2026-12-18
