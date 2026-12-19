@@ -180,7 +180,7 @@ The workflow builds the `linux/amd64` architecture.
 Pull a published version by its immutable version tag:
 
 ```sh
-docker pull ghcr.io/eliware/web-template:v19.0.0
+docker pull ghcr.io/eliware/web-template:v21.0.0
 ```
 
 Use the version that you approved and published.

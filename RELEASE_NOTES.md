@@ -7,6 +7,11 @@
 - Update Eliware Common and Test to 21.0.0.
 - Update Fastify, Lighthouse, Puppeteer, and webpack.
 
+### Fixed
+
+- Report filesystem errors when an asset path points to a directory.
+- Correct the container image version in the web application guide.
+
 ## 20.1.0 — 2026-12-18
 
 ### Changed

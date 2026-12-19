@@ -2,7 +2,7 @@ import { open as openFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 
 function isMissingAsset(error) {
-  return error?.code === "ENOENT" || error?.code === "ENOTDIR" || error?.code === "EISDIR";
+  return error?.code === "ENOENT" || error?.code === "ENOTDIR";
 }
 
 function isInsideRoot(root, assetPath) {

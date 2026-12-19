@@ -70,12 +70,19 @@ test("rejects a file that changes after the handle opens", async () => {
   expect(handle.close).toHaveBeenCalledTimes(1);
 });
 
-test.each(["ENOENT", "ENOTDIR", "EISDIR"])("returns no asset for %s", async (code) => {
+test.each(["ENOENT", "ENOTDIR"])("returns no asset for %s", async (code) => {
   const error = Object.assign(new Error("missing asset"), { code });
 
   await expect(
     readAsset("C:/assets/missing.txt", { openFile: jest.fn().mockRejectedValue(error) }),
   ).resolves.toBeNull();
+});
+
+test("propagates directory errors", async () => {
+  const error = Object.assign(new Error("asset is a directory"), { code: "EISDIR" });
+  await expect(
+    readAsset("C:/assets/folder", { openFile: jest.fn().mockRejectedValue(error) }),
+  ).rejects.toBe(error);
 });
 
 test("propagates file system errors other than missing assets", async () => {
