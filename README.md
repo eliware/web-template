@@ -83,7 +83,7 @@ Run `npm run build` to create the browser bundles in `dist/`.
 ## Deployment
 
 The GHCR image contains this web app. The workflow publishes `ghcr.io/eliware/web-template` for version tags that match `package.json`.
-Set package visibility and pull access in GitHub. The repository owner maintains the Dockerfile and the `linux/amd64` build target.
+Set package visibility and pull access in GitHub. The Docker build uses the runner's default architecture.
 Publication does not deploy the app. Use an approved version tag and its recorded SHA-256 digest in your project's deployment process.
 
 ## Support

@@ -175,7 +175,7 @@ The GitHub workflow publishes `ghcr.io/eliware/web-template` when a version tag 
 The tag must match the version in `package.json`, and the workflow validates the image before publication.
 Configure the `ghcr-publish` GitHub environment and the package access policy before you publish an image.
 Set public or private visibility and grant pull access to the intended users.
-The workflow builds the `linux/amd64` architecture.
+The workflow builds for the GitHub runner's default architecture.
 
 After publication, pull the image by its immutable version tag:
 
