@@ -9,6 +9,7 @@
 ### Fixed
 
 - Close the server if signal registration fails during startup.
+- Clarify the image architecture and browser audit guidance.
 
 ## 22.0.0 — 2026-12-19
 
