@@ -14,8 +14,9 @@ export default async function startWebApplication(dependencies) {
   dependencies.registerStatusRoutes(server, readiness);
   dependencies.registerNotFoundHandler(server);
   const shutdownHook = dependencies.createShutdownHook({ server, log });
-  const signalRegistration = dependencies.registerSignals({ log, shutdownHook });
+  let signalRegistration;
   try {
+    signalRegistration = dependencies.registerSignals({ log, shutdownHook });
     await server.listen({ port: tcpEndpoint, host: "0.0.0.0" });
   } catch (startupError) {
     let cleanupError;
@@ -24,7 +25,7 @@ export default async function startWebApplication(dependencies) {
     } catch (error) {
       cleanupError = error;
     } finally {
-      signalRegistration.removeHandlers();
+      signalRegistration?.removeHandlers();
     }
     if (cleanupError) {
       throw new AggregateError(

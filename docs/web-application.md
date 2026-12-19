@@ -32,6 +32,7 @@ Open `http://localhost:3000/` to view the app. The server listens on port `3000`
 ## Configuration
 
 The server reads optional values from the process environment and the `.env` file.
+The server loads `.env` at startup. Process values override file values.
 Copy `.env.example` to `.env`, then uncomment or edit its values.
 
 | Name        | Required | Default | Accepted values                                                  |
@@ -146,6 +147,7 @@ The Lighthouse command writes its report to `artifacts/lighthouse.json`.
 It checks performance, best practices, SEO, and accessibility.
 Puppeteer then checks the manifest, install icons, preview images, worker control, and offline page load.
 The Puppeteer audit passes when each browser check passes. Lighthouse records category scores in its report.
+The audit returns exit code `1` when any browser check fails.
 
 These browser checks run outside `npm test` and CI.
 Stop the server after browser validation.

@@ -6,6 +6,10 @@
 
 - Update Eliware Common and Test to 23.0.0.
 
+### Fixed
+
+- Close the server if signal registration fails during startup.
+
 ## 22.0.0 — 2026-12-19
 
 ### Changed

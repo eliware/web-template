@@ -104,6 +104,18 @@ test("rejects invalid configuration before creating the server", async () => {
   expect(deps.values.createServer).not.toHaveBeenCalled();
 });
 
+test("closes the server when signal registration fails", async () => {
+  const error = new Error("signal registration failed");
+  const deps = dependencies();
+  deps.values.registerSignals.mockImplementation(() => {
+    throw error;
+  });
+
+  await expect(startWebApplication(deps.values)).rejects.toBe(error);
+  expect(deps.shutdown).toHaveBeenCalledTimes(1);
+  expect(deps.server.listen).not.toHaveBeenCalled();
+});
+
 test("closes the server and removes signal handlers when startup fails", async () => {
   const startupError = new Error("listen failed");
   const deps = dependencies();
