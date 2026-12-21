@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-20
+
+### Changed
+
+- Update Eliware Common and Test to 24.0.0.
+
 ## 23.0.0 — 2026-12-19
 
 ### Changed

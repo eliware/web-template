@@ -182,7 +182,7 @@ The workflow builds for the GitHub runner's default architecture.
 After publication, pull the image by its immutable version tag:
 
 ```sh
-docker pull ghcr.io/eliware/web-template:v23.0.0
+docker pull ghcr.io/eliware/web-template:v24.0.0
 ```
 
 Use the version that you approved and published.
