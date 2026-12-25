@@ -84,6 +84,9 @@ Run `npm run build` to create the browser bundles in `dist/`.
 
 The GHCR image contains this web app. The workflow publishes `ghcr.io/eliware/web-template` for version tags that match `package.json`.
 Set package visibility and pull access in GitHub. The Docker build uses the runner's default architecture.
+
+Knit sends Discord notifications for push and `v*` tag events without starting SSH deployments. Read the [web application guide](docs/web-application.md#knit-notifications) for details.
+
 Publication does not deploy the app. Use an approved version tag and its recorded SHA-256 digest in your project's deployment process.
 
 ## Support

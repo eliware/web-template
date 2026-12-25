@@ -5,9 +5,9 @@
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to 26.0.0.
-- Update webpack and webpack-cli to their latest compatible releases.
-- Remove the Dev deployment from Knit push and version tag events.
-- Use lowercase eliware project names in reader-facing prose.
+- Update webpack to 5.114.4 and webpack-cli to 8.0.0.
+- Send Discord notifications for push and `v*` tag events without running SSH deployment commands.
+- Show lowercase eliware branding in the browser footer and documentation.
 
 ## 24.0.0 — 2026-12-20
 

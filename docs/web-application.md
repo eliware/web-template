@@ -11,6 +11,7 @@ This guide explains how to install, configure, run, test, and adapt the web appl
 - [Browser validation](#browser-validation)
 - [Container](#container)
 - [GHCR publication and deployment](#ghcr-publication-and-deployment)
+- [Knit notifications](#knit-notifications)
 - [Adapt the template](#adapt-the-template)
 - [Validate changes](#validate-changes)
 - [Troubleshooting](#troubleshooting)
@@ -190,6 +191,13 @@ Record the image SHA-256 digest from the completed workflow.
 Publication does not deploy or start the app.
 This template does not require or configure a GitOps deployment.
 Use the version tag and recorded digest with your project's deployment process when needed.
+
+## Knit notifications
+
+The repository root `.knit/deploy.yaml` configures Knit for push and version tag events.
+Knit sends a Discord notification for push events and tags that match `v*`.
+The empty deployment lists prevent these events from running SSH commands.
+Knit notifications do not publish container images. The GHCR workflow publishes images for matching version tags.
 
 ## Adapt the template
 
