@@ -1,16 +1,25 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 26.0.0.
+- Update webpack and webpack-cli to their latest compatible releases.
+- Remove the Dev deployment from Knit push and version tag events.
+- Use lowercase eliware project names in reader-facing prose.
+
 ## 24.0.0 — 2026-12-20
 
 ### Changed
 
-- Update Eliware Common and Test to 24.0.0.
+- Update `@eliware/common` and `@eliware/test` to 24.0.0.
 
 ## 23.0.0 — 2026-12-19
 
 ### Changed
 
-- Update Eliware Common and Test to 23.0.0.
+- Update `@eliware/common` and `@eliware/test` to 23.0.0.
 
 ### Fixed
 
@@ -21,7 +30,7 @@
 
 ### Changed
 
-- Update Eliware Common and Test to 22.0.0.
+- Update `@eliware/common` and `@eliware/test` to 22.0.0.
 
 ### Fixed
 
@@ -31,7 +40,7 @@
 
 ### Changed
 
-- Update Eliware Common and Test to 21.0.0.
+- Update `@eliware/common` and `@eliware/test` to 21.0.0.
 - Update Fastify, Lighthouse, Puppeteer, and webpack.
 
 ### Fixed
@@ -44,8 +53,8 @@
 
 ### Changed
 
-- Update Eliware Test to 20.1.0.
-- Scope the glob and minimatch overrides to Eliware Test.
+- Update `@eliware/test` to 20.1.0.
+- Scope the glob and minimatch overrides to `@eliware/test`.
 
 ### Fixed
 
@@ -58,7 +67,7 @@
 
 - Set the package and specification versions to 19.0.0.
 - Update the package description and keywords to match the approved template metadata.
-- Use the CentOS 10 Node.js image and align the sample and exposed container port with the 3000 default for Eliware ID E-3000.
+- Use the CentOS 10 Node.js image and align the sample and exposed container port with the 3000 default for eliware ID E-3000.
 - Update the web application guide with current routes, configuration, browser checks, and image publication guidance.
 
 ### Fixed
@@ -78,7 +87,7 @@
 ### Changed
 
 - Set the template package version to 15.1.0.
-- Update Eliware Test to 15.1.0, Lighthouse to 13.6.0, and webpack-cli to 7.3.1.
+- Update `@eliware/test` to 15.1.0, Lighthouse to 13.6.0, and webpack-cli to 7.3.1.
 - Refresh the transitive dependencies in the lockfile.
 - Expand the web application guide with setup, configuration, routes, API, offline behavior, browser checks, containers, and deployment.
 - Streamline the root README and contributor guidance to match the repository conventions.
@@ -97,10 +106,10 @@
 
 ### Changed
 
-- Set the package version to 15.0.1 and update Eliware Common and Eliware Test to 15.0.1.
+- Set the package version to 15.0.1 and update `@eliware/common` and `@eliware/test` to 15.0.1.
 - Organize server, browser, and shared code under `src/backend/`, `src/frontend/`, and `src/shared/`.
 - Build the browser bundle with webpack in `dist/` and use TCP endpoint 1020 by default.
-- Align workflows, repository guidance, and user documentation with Eliware Test v15 conventions.
+- Align workflows, repository guidance, and user documentation with `@eliware/test` v15 conventions.
 - Document GHCR version tags and keep image publication separate from deployment.
 - Run environment loading before reading runtime settings from `process.env`.
 - Wait for cache cleanup before the offline worker claims control of pages.

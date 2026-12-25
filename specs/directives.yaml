@@ -1,5 +1,5 @@
-version: "24.0"
-description: Guidance for the Eliware web application template.
+version: "26.0"
+description: Guidance for the eliware web application template.
 directives:
   - id: E-3000.0
     dos:
